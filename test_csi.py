@@ -1,36 +1,41 @@
 import os
 import glob
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import csiread
 
-FILE_PATH = "data/raw_csi/20181117/user4/user4-1-1-1-1-r1.dat"
-DATA_DIR = "data/raw_csi/20181117"
+FILE_PATH = "data/raw_csi/20181211/user3/user3-1-1-1-1-r1.dat"
+DATA_DIR = "data/raw_csi/20181211"
 FS = 1000  # taxa de pacotes do Widar 3.0 (pacotes/s)
 
 os.makedirs("results", exist_ok=True)
 
-
 def inventario(data_dir):
     """Decodifica os nomes: userX-gesto-posicao-orientacao-repeticao-rN.dat"""
     arquivos = glob.glob(os.path.join(data_dir, "**", "*.dat"), recursive=True)
+    vazios = [f for f in arquivos if os.path.getsize(f) == 0]
+    validos = [f for f in arquivos if os.path.getsize(f) > 0]
     print(f"\n[Inventário] {len(arquivos)} arquivos em {data_dir}")
+    print(f"  Vazios (ignorados): {len(vazios)}")
+    for f in vazios:
+        print(f"    - {os.path.basename(f)}")
+
     campos = ["user", "gesto", "posição", "orientação", "repetição", "receptor"]
     partes = []
-    for f in arquivos:
+    for f in validos:
         p = os.path.basename(f)[:-4].split("-")
         if len(p) == 6:
             partes.append(p)
     for i, nome in enumerate(campos):
         print(f"  {nome:11s}: {sorted(set(p[i] for p in partes))}")
 
-
 def carregar_csi(path):
     csidata = csiread.Intel(path)
     csidata.read()
     csi = csidata.get_scaled_csi()  # (pacotes, subportadoras, Rx, Tx)
     return csi
-
 
 def main():
     if not os.path.exists(FILE_PATH):
@@ -49,10 +54,10 @@ def main():
         print(f"  Tx{t}: amplitude média = {np.abs(csi[..., t]).mean():.3f}")
 
     tx = 0
-    link = csi[:, :, 0, tx]                                  # Rx0, Tx0 -> (N, 30)
+    link = csi[:, :, 0, tx]                      # Rx0, Tx0 -> (N, 30)
     amp = np.abs(link)
     fase_bruta = np.angle(link)
-    
+
     # Diferença de fase entre antenas Rx: cancela offsets comuns (CFO/SFO/STO)
     dif_fase_01 = np.angle(csi[:, :, 0, tx] * np.conj(csi[:, :, 1, tx]))
     dif_fase_02 = np.angle(csi[:, :, 0, tx] * np.conj(csi[:, :, 2, tx]))
@@ -74,7 +79,8 @@ def main():
         a.set_ylabel("Subportadora (0 a 29)")
         plt.colorbar(im, ax=a, label=r)
     plt.tight_layout()
-    plt.savefig("results/csi_heatmaps.png", dpi=150) # Correção do nome do arquivo
+    plt.savefig("results/csi_heatmaps.png", dpi=150)
+    plt.close(fig)
 
     # ---------- Figura 2: séries temporais ----------
     fig, ax = plt.subplots(3, 1, figsize=(11, 8), sharex=True)
@@ -94,10 +100,10 @@ def main():
     ax[2].set_title(f"Diferença de fase entre antenas, subportadora {sc}")
     ax[2].legend()
     plt.tight_layout()
-    plt.savefig("results/csi_series_temporais.png", dpi=150) # Correção do nome do arquivo
+    plt.savefig("results/csi_series_temporais.png", dpi=150)
+    plt.close(fig)
 
     print("\nGráficos salvos em results/: csi_heatmaps.png e csi_series_temporais.png")
-
 
 if __name__ == "__main__":
     main()
