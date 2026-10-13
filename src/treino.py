@@ -67,12 +67,14 @@ def metricas(y, p, n=6):
     return acc, cm, f1
 
 
-def treinar(nome_modelo, tr, te, rotulo):
+def treinar(nome_modelo, tr, te, rotulo, modo="pad", normalizar=False):
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     modelo = CNN() if nome_modelo == "cnn" else GRU()
-    ltr = DataLoader(BVPDataset(tr), batch_size=BATCH, shuffle=True)
-    lte = DataLoader(BVPDataset(te), batch_size=BATCH)
+    ltr = DataLoader(BVPDataset(tr, modo=modo, normalizar=normalizar),
+                     batch_size=BATCH, shuffle=True)
+    lte = DataLoader(BVPDataset(te, modo=modo, normalizar=normalizar),
+                     batch_size=BATCH)
     opt = torch.optim.Adam(modelo.parameters(), lr=LR)
     perda = nn.CrossEntropyLoss()
     t0 = time.time()
@@ -92,7 +94,8 @@ def treinar(nome_modelo, tr, te, rotulo):
                   f"({time.time()-t0:.0f}s)", flush=True)
     y_, p_ = avaliar(modelo, lte)
     acc, cm, f1 = metricas(y_, p_)
-    print(f"\n== {rotulo} / {nome_modelo}: acuracia {acc:.4f}")
+    print(f"\n== {rotulo} / {nome_modelo} (modo={modo}, norm={normalizar}): "
+          f"acuracia {acc:.4f}")
     print("F1 por classe:", {NOMES[i]: round(f1[i], 3) for i in range(6)})
     print("Matriz de confusao (linhas=real, colunas=previsto):\n", cm, "\n")
     return acc
@@ -101,6 +104,9 @@ def treinar(nome_modelo, tr, te, rotulo):
 def main():
     cenario = sys.argv[1] if len(sys.argv) > 1 else "in"
     modelo = sys.argv[2] if len(sys.argv) > 2 else "cnn"
+    modo = sys.argv[3] if len(sys.argv) > 3 else "pad"
+    normalizar = (sys.argv[4] == "norm") if len(sys.argv) > 4 else False
+
     itens = indexar()
     if cenario == "in":
         tr, te = split_in_domain(itens, seed=SEED)
@@ -112,8 +118,9 @@ def main():
         tr, te = split_por(itens, "ori", {5})
     else:
         raise SystemExit("cenario: in | user | pos | ori")
-    print(f"Cenario {cenario}: {len(tr)} treino / {len(te)} teste")
-    treinar(modelo, tr, te, cenario)
+    print(f"Cenario {cenario}: {len(tr)} treino / {len(te)} teste | "
+          f"modo={modo} norm={normalizar}")
+    treinar(modelo, tr, te, cenario, modo, normalizar)
 
 
 if __name__ == "__main__":

@@ -23,33 +23,39 @@ def indexar(bvp_dir=BVP_DIR):
     return itens
 
 
-def carregar(path, t_fixo=T_FIXO, modo="pad"):
-    m = sio.loadmat(path)["velocity_spectrum_ro"].astype(np.float32)
+def carregar(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
+    m = sio.loadmat(path)["velocity_spectrum_ro"].astype(np.float32)  # (20,20,T)
     T = m.shape[2]
     if modo == "pad":
         if T >= t_fixo:
             m = m[:, :, :t_fixo]
         else:
             m = np.pad(m, ((0, 0), (0, 0), (0, t_fixo - T)))
-    else:
+    else:  # reamostragem temporal linear (A1)
         idx = np.linspace(0, T - 1, t_fixo)
         lo = np.floor(idx).astype(int)
         hi = np.minimum(lo + 1, T - 1)
         w = (idx - lo).astype(np.float32)
         m = m[:, :, lo] * (1 - w) + m[:, :, hi] * w
+    if normalizar:  # A2: soma total da amostra = 1
+        s = m.sum()
+        if s > 0:
+            m = m / s
     return np.transpose(m, (2, 0, 1))  # (T, 20, 20)
 
 
 class BVPDataset(Dataset):
-    def __init__(self, itens, t_fixo=T_FIXO, modo="pad"):
-        self.itens, self.t_fixo, self.modo = itens, t_fixo, modo
+    def __init__(self, itens, t_fixo=T_FIXO, modo="pad", normalizar=False):
+        self.itens, self.t_fixo = itens, t_fixo
+        self.modo, self.normalizar = modo, normalizar
 
     def __len__(self):
         return len(self.itens)
 
     def __getitem__(self, i):
         it = self.itens[i]
-        x = torch.from_numpy(carregar(it["path"], self.t_fixo, self.modo))
+        x = torch.from_numpy(carregar(it["path"], self.t_fixo,
+                                      self.modo, self.normalizar))
         return x, it["gesto"]
 
 
