@@ -1,17 +1,41 @@
-import sys
+"""Treino CNN/GRU no BVP oficial (Widar 3.0, 20181211).
+
+Uso (da raiz do projeto):
+  python src/treino.py <in|user|pos|ori> <cnn|gru> [pad|resample] [norm|sem]
+                       [--seeds 42 43 44] [--fold user8] [--epocas 60]
+
+Mudancas em relacao a versao anterior:
+  - validacao separada: a melhor epoca e escolhida pela VALIDACAO e o
+    teste e avaliado UMA vez, no fim;
+  - cenarios user/pos/ori rodam leave-one-out em todos os valores (como no
+    Widar 3.0); --fold roda so um valor (ex.: --fold user8, --fold 5);
+  - varias seeds (--seeds), F1 macro, CSV em results/metrics/resultados.csv
+    e matriz de confusao somada em results/figures/.
+O split de TESTE in-domain usa sempre a seed 42 (o mesmo da versao anterior);
+a seed de cada rodada muda a inicializacao, o embaralhamento e a validacao.
+"""
+import os
+import csv
 import time
+import copy
+import argparse
+from datetime import datetime
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from dataset_bvp import (indexar, BVPDataset, split_in_domain, split_por,
-                         GESTOS, T_FIXO)
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from dataset_bvp import (indexar, BVPDataset, split_in_domain,
+                         separar_validacao, folds_por, GESTOS, T_FIXO)
 
-SEED = 42
-EPOCAS = 60
+SEED_SPLIT = 42
 BATCH = 32
 LR = 1e-3
 NOMES = [GESTOS[str(i)] for i in range(1, 7)]
+CSV_PATH = "results/metrics/resultados.csv"
+FIG_DIR = "results/figures"
 
 
 class CNN(nn.Module):
@@ -67,18 +91,24 @@ def metricas(y, p, n=6):
     return acc, cm, f1
 
 
-def treinar(nome_modelo, tr, te, rotulo, modo="pad", normalizar=False):
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
+def treinar(nome_modelo, tr, va, te, seed, modo, normalizar, epocas, rotulo):
+    """Treina, escolhe a melhor epoca pela validacao e testa uma vez."""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
     modelo = CNN() if nome_modelo == "cnn" else GRU()
+    g = torch.Generator().manual_seed(seed)
     ltr = DataLoader(BVPDataset(tr, modo=modo, normalizar=normalizar),
-                     batch_size=BATCH, shuffle=True)
+                     batch_size=BATCH, shuffle=True, generator=g)
+    lva = DataLoader(BVPDataset(va, modo=modo, normalizar=normalizar),
+                     batch_size=BATCH)
     lte = DataLoader(BVPDataset(te, modo=modo, normalizar=normalizar),
                      batch_size=BATCH)
     opt = torch.optim.Adam(modelo.parameters(), lr=LR)
     perda = nn.CrossEntropyLoss()
+
+    melhor_acc, melhor_ep, melhor_estado = -1.0, 0, None
     t0 = time.time()
-    for ep in range(1, EPOCAS + 1):
+    for ep in range(1, epocas + 1):
         modelo.train()
         tot = 0.0
         for x, y in ltr:
@@ -87,40 +117,133 @@ def treinar(nome_modelo, tr, te, rotulo, modo="pad", normalizar=False):
             l.backward()
             opt.step()
             tot += l.item() * len(y)
-        if ep % 5 == 0 or ep == 1:
-            y_, p_ = avaliar(modelo, lte)
-            print(f"[{rotulo}/{nome_modelo}] ep {ep:2d} "
-                  f"perda {tot/len(tr):.4f} acc teste {(y_==p_).mean():.3f} "
-                  f"({time.time()-t0:.0f}s)", flush=True)
-    y_, p_ = avaliar(modelo, lte)
-    acc, cm, f1 = metricas(y_, p_)
-    print(f"\n== {rotulo} / {nome_modelo} (modo={modo}, norm={normalizar}): "
-          f"acuracia {acc:.4f}")
-    print("F1 por classe:", {NOMES[i]: round(f1[i], 3) for i in range(6)})
-    print("Matriz de confusao (linhas=real, colunas=previsto):\n", cm, "\n")
-    return acc
+        yv, pv = avaliar(modelo, lva)
+        acc_val = (yv == pv).mean()
+        if acc_val > melhor_acc:  # empate: fica a epoca mais antiga
+            melhor_acc, melhor_ep = acc_val, ep
+            melhor_estado = copy.deepcopy(modelo.state_dict())
+        if ep % 10 == 0 or ep == 1:
+            print(f"  [{rotulo}] ep {ep:3d} perda {tot/len(tr):.4f} "
+                  f"acc val {acc_val:.3f} ({time.time()-t0:.0f}s)", flush=True)
+
+    modelo.load_state_dict(melhor_estado)
+    yt, pt = avaliar(modelo, lte)
+    acc, cm, f1 = metricas(yt, pt)
+    print(f"  [{rotulo}] melhor epoca {melhor_ep} (acc val {melhor_acc:.3f}) "
+          f"-> acc TESTE {acc:.4f} | F1 macro {np.mean(f1):.4f}", flush=True)
+    return {"melhor_epoca": melhor_ep, "acc_val": float(melhor_acc),
+            "acc_teste": float(acc), "f1_macro": float(np.mean(f1)),
+            "f1": f1, "cm": cm}
+
+
+def salvar_csv(linha):
+    os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
+    novo = not os.path.exists(CSV_PATH)
+    with open(CSV_PATH, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(linha.keys()))
+        if novo:
+            w.writeheader()
+        w.writerow(linha)
+
+
+def salvar_matriz(cm, titulo, nome_arquivo):
+    os.makedirs(FIG_DIR, exist_ok=True)
+    cm_norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)
+    fig, ax = plt.subplots(figsize=(7, 6))
+    im = ax.imshow(cm_norm, cmap="Blues", vmin=0, vmax=1)
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            ax.text(j, i, f"{cm_norm[i, j]:.2f}\n({cm[i, j]})", ha="center",
+                    va="center", fontsize=7,
+                    color="white" if cm_norm[i, j] > 0.5 else "black")
+    ax.set_xticks(range(6))
+    ax.set_xticklabels(NOMES, rotation=45, ha="right")
+    ax.set_yticks(range(6))
+    ax.set_yticklabels(NOMES)
+    ax.set_xlabel("Previsto")
+    ax.set_ylabel("Real")
+    ax.set_title(titulo)
+    plt.colorbar(im, ax=ax)
+    plt.tight_layout()
+    caminho = os.path.join(FIG_DIR, nome_arquivo)
+    plt.savefig(caminho, dpi=150)
+    plt.close(fig)
+    return caminho
+
+
+def montar_folds(itens, cenario, fold):
+    if cenario == "in":
+        tr, te = split_in_domain(itens, seed=SEED_SPLIT)
+        return [("aleatorio", tr, te)]
+    campo = {"user": "user", "pos": "pos", "ori": "ori"}[cenario]
+    folds = folds_por(itens, campo)
+    if fold is not None:
+        folds = [f for f in folds if str(f[0]) == fold]
+        if not folds:
+            raise SystemExit(f"fold '{fold}' nao existe para o cenario {cenario}")
+    return folds
 
 
 def main():
-    cenario = sys.argv[1] if len(sys.argv) > 1 else "in"
-    modelo = sys.argv[2] if len(sys.argv) > 2 else "cnn"
-    modo = sys.argv[3] if len(sys.argv) > 3 else "pad"
-    normalizar = (sys.argv[4] == "norm") if len(sys.argv) > 4 else False
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cenario", choices=["in", "user", "pos", "ori"])
+    ap.add_argument("modelo", choices=["cnn", "gru"])
+    ap.add_argument("modo", nargs="?", default="pad", choices=["pad", "resample"])
+    ap.add_argument("norm", nargs="?", default="sem", choices=["norm", "sem"])
+    ap.add_argument("--seeds", type=int, nargs="+", default=[42])
+    ap.add_argument("--fold", default=None)
+    ap.add_argument("--epocas", type=int, default=60)
+    a = ap.parse_args()
+    normalizar = a.norm == "norm"
 
     itens = indexar()
-    if cenario == "in":
-        tr, te = split_in_domain(itens, seed=SEED)
-    elif cenario == "user":
-        tr, te = split_por(itens, "user", {"user8"})
-    elif cenario == "pos":
-        tr, te = split_por(itens, "pos", {5})
-    elif cenario == "ori":
-        tr, te = split_por(itens, "ori", {5})
-    else:
-        raise SystemExit("cenario: in | user | pos | ori")
-    print(f"Cenario {cenario}: {len(tr)} treino / {len(te)} teste | "
-          f"modo={modo} norm={normalizar}")
-    treinar(modelo, tr, te, cenario, modo, normalizar)
+    folds = montar_folds(itens, a.cenario, a.fold)
+    print(f"Cenario {a.cenario} | modelo {a.modelo} | modo {a.modo} | "
+          f"norm {normalizar} | seeds {a.seeds} | {len(folds)} fold(s) | "
+          f"{a.epocas} epocas")
+
+    resultados = []
+    cm_total = np.zeros((6, 6), dtype=int)
+    for valor, tr_completo, te in folds:
+        for seed in a.seeds:
+            tr, va = separar_validacao(tr_completo, seed=seed)
+            rotulo = f"{a.cenario}={valor} seed={seed}"
+            print(f"\n{rotulo}: {len(tr)} treino / {len(va)} val / {len(te)} teste")
+            r = treinar(a.modelo, tr, va, te, seed, a.modo, normalizar,
+                        a.epocas, rotulo)
+            cm_total += r["cm"]
+            resultados.append((valor, r))
+            linha = {"data_hora": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                     "cenario": a.cenario, "fold": valor, "modelo": a.modelo,
+                     "modo": a.modo, "norm": normalizar, "seed": seed,
+                     "epocas": a.epocas, "n_treino": len(tr), "n_val": len(va),
+                     "n_teste": len(te), "melhor_epoca": r["melhor_epoca"],
+                     "acc_val": round(r["acc_val"], 4),
+                     "acc_teste": round(r["acc_teste"], 4),
+                     "f1_macro": round(r["f1_macro"], 4)}
+            for i, nome in enumerate(NOMES):
+                linha[f"f1_{nome}"] = round(r["f1"][i], 4)
+            salvar_csv(linha)
+
+    # ----- resumo -----
+    accs = np.array([r["acc_teste"] for _, r in resultados])
+    f1s = np.array([r["f1_macro"] for _, r in resultados])
+    print("\n================ RESUMO ================")
+    for valor in [f[0] for f in folds]:
+        a_v = [r["acc_teste"] for v, r in resultados if v == valor]
+        print(f"  fold {str(valor):10s}: acc {np.mean(a_v):.4f} "
+              f"+- {np.std(a_v):.4f} ({len(a_v)} seed(s))")
+    print(f"  GERAL: acc {accs.mean():.4f} +- {accs.std():.4f} | "
+          f"F1 macro {f1s.mean():.4f} +- {f1s.std():.4f} "
+          f"({len(accs)} rodada(s))")
+    sufixo = f"{a.cenario}_{a.modelo}_{a.modo}_{a.norm}"
+    if a.fold is not None:
+        sufixo += f"_fold-{a.fold}"
+    fig = salvar_matriz(cm_total, f"{sufixo} (soma de {len(accs)} rodadas)",
+                        f"cm_{sufixo}.png")
+    print("Matriz de confusao somada (linhas=real, colunas=previsto):")
+    print(cm_total)
+    print(f"Figura: {fig}\nCSV: {CSV_PATH}")
 
 
 if __name__ == "__main__":

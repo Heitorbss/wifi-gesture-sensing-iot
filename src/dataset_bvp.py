@@ -1,5 +1,15 @@
+"""Dataset do BVP oficial do Widar 3.0 (dia 20181211, Sala 3).
+
+Novidades em relacao a versao anterior:
+  - cache em memoria: cada .mat e lido do disco uma unica vez por execucao;
+  - separar_validacao: tira um conjunto de validacao do TREINO (estratificado);
+  - folds_por: gera os folds leave-one-out (usuario, posicao ou orientacao).
+O carregamento (pad / resample / norm) e o split_in_domain sao identicos aos
+anteriores, para que os resultados antigos continuem comparaveis.
+"""
 import os
 import glob
+import time
 import numpy as np
 import scipy.io as sio
 import torch
@@ -9,6 +19,9 @@ BVP_DIR = "data/bvp_oficial/BVP/20181211-VS/6-link"
 T_FIXO = 22
 GESTOS = {"1": "Push&Pull", "2": "Sweep", "3": "Clap",
           "4": "Slide", "5": "Draw-O(H)", "6": "Draw-Zigzag(H)"}
+
+# Cache: (caminho, t_fixo, modo, normalizar) -> array (T, 20, 20)
+_CACHE = {}
 
 
 def indexar(bvp_dir=BVP_DIR):
@@ -41,34 +54,52 @@ def carregar(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
         s = m.sum()
         if s > 0:
             m = m / s
-    return np.transpose(m, (2, 0, 1))  # (T, 20, 20)
+    return np.ascontiguousarray(np.transpose(m, (2, 0, 1)))  # (T, 20, 20)
+
+
+def carregar_com_cache(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
+    chave = (path, t_fixo, modo, normalizar)
+    if chave not in _CACHE:
+        _CACHE[chave] = carregar(path, t_fixo, modo, normalizar)
+    return _CACHE[chave]
 
 
 class BVPDataset(Dataset):
+    """Carrega tudo na criacao (via cache) e guarda como tensores."""
     def __init__(self, itens, t_fixo=T_FIXO, modo="pad", normalizar=False):
-        self.itens, self.t_fixo = itens, t_fixo
-        self.modo, self.normalizar = modo, normalizar
+        self.itens = itens
+        x = np.stack([carregar_com_cache(it["path"], t_fixo, modo, normalizar)
+                      for it in itens])
+        self.x = torch.from_numpy(x)
+        self.y = torch.tensor([it["gesto"] for it in itens], dtype=torch.long)
 
     def __len__(self):
         return len(self.itens)
 
     def __getitem__(self, i):
-        it = self.itens[i]
-        x = torch.from_numpy(carregar(it["path"], self.t_fixo,
-                                      self.modo, self.normalizar))
-        return x, it["gesto"]
+        return self.x[i], self.y[i]
 
 
-def split_in_domain(itens, frac_teste=0.2, seed=42):
-    rng = np.random.default_rng(seed)
-    tr, te = [], []
+def _estratificado(itens, frac, rng):
+    """Separa uma fracao de cada gesto. Retorna (resto, separados)."""
+    resto, sep = [], []
     for g in sorted({it["gesto"] for it in itens}):
         grupo = [it for it in itens if it["gesto"] == g]
         rng.shuffle(grupo)
-        n = int(len(grupo) * frac_teste)
-        te += grupo[:n]
-        tr += grupo[n:]
-    return tr, te
+        n = int(len(grupo) * frac)
+        sep += grupo[:n]
+        resto += grupo[n:]
+    return resto, sep
+
+
+def split_in_domain(itens, frac_teste=0.2, seed=42):
+    """Igual a versao anterior: 80/20 estratificado por gesto."""
+    return _estratificado(itens, frac_teste, np.random.default_rng(seed))
+
+
+def separar_validacao(tr, frac_val=0.15, seed=42):
+    """Tira validacao do TREINO; o teste nunca e tocado."""
+    return _estratificado(tr, frac_val, np.random.default_rng(seed + 1000))
 
 
 def split_por(itens, campo, valores_teste):
@@ -77,12 +108,33 @@ def split_por(itens, campo, valores_teste):
     return tr, te
 
 
+def folds_por(itens, campo):
+    """Leave-one-out: um fold para cada valor do campo (como no Widar 3.0)."""
+    valores = sorted({it[campo] for it in itens}, key=str)
+    return [(v,) + split_por(itens, campo, {v}) for v in valores]
+
+
 if __name__ == "__main__":
     itens = indexar()
     print("amostras:", len(itens))
-    x, y = BVPDataset(itens)[0]
-    print("shape:", tuple(x.shape), "| classe:", y)
+
+    t0 = time.time()
+    ds = BVPDataset(itens, modo="pad")
+    t1 = time.time()
+    BVPDataset(itens, modo="pad")
+    t2 = time.time()
+    print(f"shape de uma amostra: {tuple(ds[0][0].shape)} | classe: {int(ds[0][1])}")
+    print(f"1a carga (disco): {t1 - t0:.1f}s | 2a carga (cache): {t2 - t1:.2f}s")
+    print(f"memoria do tensor: {ds.x.element_size() * ds.x.nelement() / 1e6:.1f} MB")
+
     tr, te = split_in_domain(itens)
-    print("in-domain:", len(tr), "treino /", len(te), "teste")
-    tr, te = split_por(itens, "user", {"user8"})
-    print("cross-user:", len(tr), "treino /", len(te), "teste")
+    tr2, va = separar_validacao(tr)
+    print(f"\nin-domain: {len(tr2)} treino / {len(va)} validacao / {len(te)} teste")
+    chaves_te = {it["path"] for it in te}
+    print("validacao e teste disjuntos:",
+          not any(it["path"] in chaves_te for it in va))
+
+    for campo in ("user", "pos", "ori"):
+        print(f"\nleave-one-out por {campo}:")
+        for v, a, b in folds_por(itens, campo):
+            print(f"  teste = {v}: {len(a)} treino / {len(b)} teste")
