@@ -1,7 +1,7 @@
 """Treino CNN/GRU no BVP oficial (Widar 3.0, 20181211).
 
 Uso (da raiz do projeto):
-  python src/treino.py <in|user|pos|ori> <cnn|gru> [pad|resample] [norm|sem]
+  python codigo/treino.py <in|user|pos|ori> <cnn|gru> [pad|resample] [norm|sem]
                        [--seeds 42 43 44] [--fold user8] [--epocas 60]
 
 Mudancas em relacao a versao anterior:
@@ -9,8 +9,8 @@ Mudancas em relacao a versao anterior:
     teste e avaliado UMA vez, no fim;
   - cenarios user/pos/ori rodam leave-one-out em todos os valores (como no
     Widar 3.0); --fold roda so um valor (ex.: --fold user8, --fold 5);
-  - varias seeds (--seeds), F1 macro, CSV em results/metrics/resultados.csv
-    e matriz de confusao somada em results/figures/.
+  - varias seeds (--seeds), F1 macro, CSV em resultados/metricas/resultados.csv
+    e matriz de confusao somada em resultados/figuras/.
 O split de TESTE in-domain usa sempre a seed 42 (o mesmo da versao anterior);
 a seed de cada rodada muda a inicializacao, o embaralhamento e a validacao.
 """
@@ -34,8 +34,8 @@ SEED_SPLIT = 42
 BATCH = 32
 LR = 1e-3
 NOMES = [GESTOS[str(i)] for i in range(1, 7)]
-CSV_PATH = "results/metrics/resultados.csv"
-FIG_DIR = "results/figures"
+CSV_PATH = "resultados/metricas/resultados.csv"
+FIG_DIR = "resultados/figuras"
 
 
 class CNN(nn.Module):

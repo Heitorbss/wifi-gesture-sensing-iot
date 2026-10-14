@@ -15,7 +15,7 @@ import scipy.io as sio
 import torch
 from torch.utils.data import Dataset
 
-BVP_DIR = "data/bvp_oficial/BVP/20181211-VS/6-link"
+BVP_DIR = "dados/bvp_oficial/BVP/20181211-VS/6-link"
 T_FIXO = 22
 GESTOS = {"1": "Push&Pull", "2": "Sweep", "3": "Clap",
           "4": "Slide", "5": "Draw-O(H)", "6": "Draw-Zigzag(H)"}

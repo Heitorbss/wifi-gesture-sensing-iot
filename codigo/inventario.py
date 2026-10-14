@@ -2,7 +2,7 @@ import os
 import glob
 import collections
 
-DATA_DIR = "data/raw_csi/20181211"
+DATA_DIR = "dados/csi_bruto/20181211"
 
 GESTOS = {
     "1": "Push&Pull", "2": "Sweep", "3": "Clap",

@@ -1,7 +1,7 @@
 import os, glob
 from inventario import listar
 
-BVP_DIR = "data/bvp_oficial/BVP/20181211-VS/6-link"
+BVP_DIR = "dados/bvp_oficial/BVP/20181211-VS/6-link"
 
 csi, _ = listar()
 chaves_csi = set(csi.keys())

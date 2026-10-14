@@ -6,11 +6,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import csiread
 
-FILE_PATH = "data/raw_csi/20181211/user3/user3-1-1-1-1-r1.dat"
-DATA_DIR = "data/raw_csi/20181211"
+FILE_PATH = "dados/csi_bruto/20181211/user3/user3-1-1-1-1-r1.dat"
+DATA_DIR = "dados/csi_bruto/20181211"
 FS = 1000  # taxa de pacotes do Widar 3.0 (pacotes/s)
 
-os.makedirs("results", exist_ok=True)
+os.makedirs("resultados", exist_ok=True)
 
 def inventario(data_dir):
     """Decodifica os nomes: userX-gesto-posicao-orientacao-repeticao-rN.dat"""
@@ -79,7 +79,7 @@ def main():
         a.set_ylabel("Subportadora (0 a 29)")
         plt.colorbar(im, ax=a, label=r)
     plt.tight_layout()
-    plt.savefig("results/csi_heatmaps.png", dpi=150)
+    plt.savefig("resultados/csi_heatmaps.png", dpi=150)
     plt.close(fig)
 
     # ---------- Figura 2: séries temporais ----------
@@ -100,10 +100,10 @@ def main():
     ax[2].set_title(f"Diferença de fase entre antenas, subportadora {sc}")
     ax[2].legend()
     plt.tight_layout()
-    plt.savefig("results/csi_series_temporais.png", dpi=150)
+    plt.savefig("resultados/csi_series_temporais.png", dpi=150)
     plt.close(fig)
 
-    print("\nGráficos salvos em results/: csi_heatmaps.png e csi_series_temporais.png")
+    print("\nGráficos salvos em resultados/: csi_heatmaps.png e csi_series_temporais.png")
 
 if __name__ == "__main__":
     main()
