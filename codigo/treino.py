@@ -1,8 +1,16 @@
 """Treino CNN/GRU no BVP oficial (Widar 3.0, 20181211).
 
 Uso (da raiz do projeto):
-  python codigo/treino.py <in|user|pos|ori> <cnn|gru> [pad|resample] [norm|sem]
-                       [--seeds 42 43 44] [--fold user8] [--epocas 60]
+  python codigo/treino.py <in|user|pos|ori> <modelo> [pad|resample] [sem|norm|padr]
+                       [--seeds 42 43 44] [--fold user8] [--epocas 100]
+
+Modelos:
+  cnn       : CNN propria (quadros como canais)
+  gru       : GRU propria (22 passos de 400 valores)
+  cnngru    : CNN+GRU propria (CNN em cada quadro, GRU na sequencia)
+  sf_lenet  : Widar_LeNet original do SenseFi (codigo/modelos_sensefi.py)
+  sf_cnngru : Widar_CNN_GRU original do SenseFi (codigo/modelos_sensefi.py)
+Normalizacao: sem | norm (soma da amostra = 1) | padr (padronizacao do SenseFi)
 
 Mudancas em relacao a versao anterior:
   - validacao separada: a melhor epoca e escolhida pela VALIDACAO e o
@@ -28,7 +36,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from dataset_bvp import (indexar, BVPDataset, split_in_domain,
-                         separar_validacao, folds_por, GESTOS, T_FIXO)
+                         separar_validacao, folds_por, GESTOS, T_FIXO, NORMS)
+from modelos_sensefi import Widar_LeNet, Widar_CNN_GRU
 
 SEED_SPLIT = 42
 BATCH = 32
@@ -67,6 +76,34 @@ class GRU(nn.Module):
         return self.c(h[-1])
 
 
+class CNNGRU(nn.Module):
+    """CNN aplicada a cada quadro (extrai o padrao espacial) seguida de GRU
+    (acompanha a evolucao no tempo). Mesma ideia do Widar 3.0."""
+    def __init__(self, n_classes=6, hidden=128):
+        super().__init__()
+        self.cnn = nn.Sequential(
+            nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),   # 16x10x10
+            nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),  # 32x5x5
+            nn.Flatten(), nn.Linear(32 * 5 * 5, 64), nn.ReLU())
+        self.gru = nn.GRU(64, hidden, batch_first=True)
+        self.c = nn.Sequential(nn.Dropout(0.5), nn.Linear(hidden, n_classes))
+
+    def forward(self, x):
+        b, t = x.shape[0], x.shape[1]
+        f = self.cnn(x.reshape(b * t, 1, 20, 20))   # (B*T, 64)
+        _, h = self.gru(f.reshape(b, t, -1))        # sequencia (B, T, 64)
+        return self.c(h[-1])
+
+
+MODELOS = {
+    "cnn": lambda: CNN(),
+    "gru": lambda: GRU(),
+    "cnngru": lambda: CNNGRU(),
+    "sf_lenet": lambda: Widar_LeNet(6),
+    "sf_cnngru": lambda: Widar_CNN_GRU(6),
+}
+
+
 def avaliar(modelo, loader):
     modelo.eval()
     ys, ps = [], []
@@ -91,17 +128,19 @@ def metricas(y, p, n=6):
     return acc, cm, f1
 
 
-def treinar(nome_modelo, tr, va, te, seed, modo, normalizar, epocas, rotulo):
+def treinar(nome_modelo, tr, va, te, seed, modo, norm, epocas, rotulo):
     """Treina, escolhe a melhor epoca pela validacao e testa uma vez."""
     torch.manual_seed(seed)
     np.random.seed(seed)
-    modelo = CNN() if nome_modelo == "cnn" else GRU()
+    modelo = MODELOS[nome_modelo]()
+    n_par = sum(p.numel() for p in modelo.parameters())
+    print(f"  [{rotulo}] modelo {nome_modelo}: {n_par} parametros", flush=True)
     g = torch.Generator().manual_seed(seed)
-    ltr = DataLoader(BVPDataset(tr, modo=modo, normalizar=normalizar),
+    ltr = DataLoader(BVPDataset(tr, modo=modo, norm=norm),
                      batch_size=BATCH, shuffle=True, generator=g)
-    lva = DataLoader(BVPDataset(va, modo=modo, normalizar=normalizar),
+    lva = DataLoader(BVPDataset(va, modo=modo, norm=norm),
                      batch_size=BATCH)
-    lte = DataLoader(BVPDataset(te, modo=modo, normalizar=normalizar),
+    lte = DataLoader(BVPDataset(te, modo=modo, norm=norm),
                      batch_size=BATCH)
     opt = torch.optim.Adam(modelo.parameters(), lr=LR)
     perda = nn.CrossEntropyLoss()
@@ -187,19 +226,18 @@ def montar_folds(itens, cenario, fold):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cenario", choices=["in", "user", "pos", "ori"])
-    ap.add_argument("modelo", choices=["cnn", "gru"])
+    ap.add_argument("modelo", choices=list(MODELOS))
     ap.add_argument("modo", nargs="?", default="pad", choices=["pad", "resample"])
-    ap.add_argument("norm", nargs="?", default="sem", choices=["norm", "sem"])
+    ap.add_argument("norm", nargs="?", default="sem", choices=list(NORMS))
     ap.add_argument("--seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--fold", default=None)
-    ap.add_argument("--epocas", type=int, default=60)
+    ap.add_argument("--epocas", type=int, default=100)
     a = ap.parse_args()
-    normalizar = a.norm == "norm"
 
     itens = indexar()
     folds = montar_folds(itens, a.cenario, a.fold)
     print(f"Cenario {a.cenario} | modelo {a.modelo} | modo {a.modo} | "
-          f"norm {normalizar} | seeds {a.seeds} | {len(folds)} fold(s) | "
+          f"norm {a.norm} | seeds {a.seeds} | {len(folds)} fold(s) | "
           f"{a.epocas} epocas")
 
     resultados = []
@@ -209,13 +247,13 @@ def main():
             tr, va = separar_validacao(tr_completo, seed=seed)
             rotulo = f"{a.cenario}={valor} seed={seed}"
             print(f"\n{rotulo}: {len(tr)} treino / {len(va)} val / {len(te)} teste")
-            r = treinar(a.modelo, tr, va, te, seed, a.modo, normalizar,
+            r = treinar(a.modelo, tr, va, te, seed, a.modo, a.norm,
                         a.epocas, rotulo)
             cm_total += r["cm"]
             resultados.append((valor, r))
             linha = {"data_hora": datetime.now().strftime("%Y-%m-%d %H:%M"),
                      "cenario": a.cenario, "fold": valor, "modelo": a.modelo,
-                     "modo": a.modo, "norm": normalizar, "seed": seed,
+                     "modo": a.modo, "norm": a.norm, "seed": seed,
                      "epocas": a.epocas, "n_treino": len(tr), "n_val": len(va),
                      "n_teste": len(te), "melhor_epoca": r["melhor_epoca"],
                      "acc_val": round(r["acc_val"], 4),

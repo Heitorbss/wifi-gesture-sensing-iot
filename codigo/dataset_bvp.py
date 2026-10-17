@@ -4,8 +4,15 @@ Novidades em relacao a versao anterior:
   - cache em memoria: cada .mat e lido do disco uma unica vez por execucao;
   - separar_validacao: tira um conjunto de validacao do TREINO (estratificado);
   - folds_por: gera os folds leave-one-out (usuario, posicao ou orientacao).
-O carregamento (pad / resample / norm) e o split_in_domain sao identicos aos
+O carregamento (pad / resample) e o split_in_domain sao identicos aos
 anteriores, para que os resultados antigos continuem comparaveis.
+
+Normalizacao (argumento norm):
+  "sem"  : nenhuma;
+  "norm" : divide a amostra pela soma total (testada na fase 1a);
+  "padr" : padronizacao global do SenseFi, (x - 0.0025) / 0.0119.
+           Como o BVP oficial tem cada quadro somando ~1 em 400 celulas,
+           a media por celula e ~1/400 = 0.0025.
 """
 import os
 import glob
@@ -20,7 +27,10 @@ T_FIXO = 22
 GESTOS = {"1": "Push&Pull", "2": "Sweep", "3": "Clap",
           "4": "Slide", "5": "Draw-O(H)", "6": "Draw-Zigzag(H)"}
 
-# Cache: (caminho, t_fixo, modo, normalizar) -> array (T, 20, 20)
+NORMS = ("sem", "norm", "padr")
+MEDIA_SF, DESVIO_SF = 0.0025, 0.0119   # constantes do SenseFi (dataset.py)
+
+# Cache: (caminho, t_fixo, modo, norm) -> array (T, 20, 20)
 _CACHE = {}
 
 
@@ -36,7 +46,7 @@ def indexar(bvp_dir=BVP_DIR):
     return itens
 
 
-def carregar(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
+def carregar(path, t_fixo=T_FIXO, modo="pad", norm="sem"):
     m = sio.loadmat(path)["velocity_spectrum_ro"].astype(np.float32)  # (20,20,T)
     T = m.shape[2]
     if modo == "pad":
@@ -50,25 +60,29 @@ def carregar(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
         hi = np.minimum(lo + 1, T - 1)
         w = (idx - lo).astype(np.float32)
         m = m[:, :, lo] * (1 - w) + m[:, :, hi] * w
-    if normalizar:  # A2: soma total da amostra = 1
+    if norm == "norm":    # A2: soma total da amostra = 1
         s = m.sum()
         if s > 0:
             m = m / s
+    elif norm == "padr":  # padronizacao global do SenseFi
+        m = (m - MEDIA_SF) / DESVIO_SF
+    elif norm != "sem":
+        raise ValueError(f"norm deve ser um de {NORMS}")
     return np.ascontiguousarray(np.transpose(m, (2, 0, 1)))  # (T, 20, 20)
 
 
-def carregar_com_cache(path, t_fixo=T_FIXO, modo="pad", normalizar=False):
-    chave = (path, t_fixo, modo, normalizar)
+def carregar_com_cache(path, t_fixo=T_FIXO, modo="pad", norm="sem"):
+    chave = (path, t_fixo, modo, norm)
     if chave not in _CACHE:
-        _CACHE[chave] = carregar(path, t_fixo, modo, normalizar)
+        _CACHE[chave] = carregar(path, t_fixo, modo, norm)
     return _CACHE[chave]
 
 
 class BVPDataset(Dataset):
     """Carrega tudo na criacao (via cache) e guarda como tensores."""
-    def __init__(self, itens, t_fixo=T_FIXO, modo="pad", normalizar=False):
+    def __init__(self, itens, t_fixo=T_FIXO, modo="pad", norm="sem"):
         self.itens = itens
-        x = np.stack([carregar_com_cache(it["path"], t_fixo, modo, normalizar)
+        x = np.stack([carregar_com_cache(it["path"], t_fixo, modo, norm)
                       for it in itens])
         self.x = torch.from_numpy(x)
         self.y = torch.tensor([it["gesto"] for it in itens], dtype=torch.long)
@@ -126,6 +140,9 @@ if __name__ == "__main__":
     print(f"shape de uma amostra: {tuple(ds[0][0].shape)} | classe: {int(ds[0][1])}")
     print(f"1a carga (disco): {t1 - t0:.1f}s | 2a carga (cache): {t2 - t1:.2f}s")
     print(f"memoria do tensor: {ds.x.element_size() * ds.x.nelement() / 1e6:.1f} MB")
+    q = carregar(itens[0]["path"])[0]
+    print(f"soma do 1o quadro (BVP oficial): {q.sum():.3f} | "
+          f"media por celula: {q.mean():.5f}")
 
     tr, te = split_in_domain(itens)
     tr2, va = separar_validacao(tr)
