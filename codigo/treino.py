@@ -1,7 +1,7 @@
 """Treino CNN/GRU no BVP oficial (Widar 3.0, 20181211).
 
 Uso (da raiz do projeto):
-  python codigo/treino.py <in|user|pos|ori> <modelo> [pad|resample] [sem|norm|padr]
+  python codigo/treino.py <in|user|pos|ori> <modelo> [pad|resample|widar] [sem|norm|padr]
                        [--seeds 42 43 44] [--fold user8] [--epocas 100]
 
 Modelos:
@@ -36,7 +36,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from dataset_bvp import (indexar, BVPDataset, split_in_domain,
-                         separar_validacao, folds_por, GESTOS, T_FIXO, NORMS)
+                         separar_validacao, folds_por, GESTOS, T_FIXO, NORMS, MODOS)
 from modelos_sensefi import Widar_LeNet, Widar_CNN_GRU
 
 SEED_SPLIT = 42
@@ -227,7 +227,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cenario", choices=["in", "user", "pos", "ori"])
     ap.add_argument("modelo", choices=list(MODELOS))
-    ap.add_argument("modo", nargs="?", default="pad", choices=["pad", "resample"])
+    ap.add_argument("modo", nargs="?", default="pad", choices=list(MODOS))
     ap.add_argument("norm", nargs="?", default="sem", choices=list(NORMS))
     ap.add_argument("--seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--fold", default=None)

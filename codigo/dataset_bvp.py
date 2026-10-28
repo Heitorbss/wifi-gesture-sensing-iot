@@ -7,6 +7,12 @@ Novidades em relacao a versao anterior:
 O carregamento (pad / resample) e o split_in_domain sao identicos aos
 anteriores, para que os resultados antigos continuem comparaveis.
 
+Duracao (argumento modo):
+  "pad"      : completa com quadros vazios ate 22 (ou corta);
+  "resample" : estica/comprime o tempo ate 22 quadros, sem ajustar velocidades;
+  "widar"    : normalizacao temporal do Widar 3.0: leva o gesto a uma duracao de
+               referencia, multiplica as velocidades por t/t0 e reamostra para 22.
+
 Normalizacao (argumento norm):
   "sem"  : nenhuma;
   "norm" : divide a amostra pela soma total (testada na fase 1a);
@@ -20,6 +26,7 @@ import time
 import numpy as np
 import scipy.io as sio
 import torch
+from scipy.ndimage import map_coordinates
 from torch.utils.data import Dataset
 
 BVP_DIR = "dados/bvp_oficial/BVP/20181211-VS/6-link"
@@ -28,6 +35,12 @@ GESTOS = {"1": "Push&Pull", "2": "Sweep", "3": "Clap",
           "4": "Slide", "5": "Draw-O(H)", "6": "Draw-Zigzag(H)"}
 
 NORMS = ("sem", "norm", "padr")
+MODOS = ("pad", "resample", "widar")
+
+# Normalizacao temporal do Widar 3.0 (secao 6.1 do artigo): cada gesto e levado a
+# uma duracao de referencia t0 e as velocidades sao multiplicadas por t/t0, para que
+# a distancia percorrida pela mao se mantenha. t0 = T_REF_WIDAR quadros (x 0,1 s).
+T_REF_WIDAR = 16
 MEDIA_SF, DESVIO_SF = 0.0025, 0.0119   # constantes do SenseFi (dataset.py)
 
 # Cache: (caminho, t_fixo, modo, norm) -> array (T, 20, 20)
@@ -46,6 +59,40 @@ def indexar(bvp_dir=BVP_DIR):
     return itens
 
 
+def reamostra_tempo(m, t_fixo):
+    """Reamostragem temporal linear de (20, 20, T) para (20, 20, t_fixo)."""
+    T = m.shape[2]
+    idx = np.linspace(0, T - 1, t_fixo)
+    lo = np.floor(idx).astype(int)
+    hi = np.minimum(lo + 1, T - 1)
+    w = (idx - lo).astype(np.float32)
+    return m[:, :, lo] * (1 - w) + m[:, :, hi] * w
+
+
+def escala_velocidade(q, fator):
+    """Multiplica as velocidades de um quadro 20x20 por 'fator'.
+    A celula de velocidade v' recebe o valor que estava em v'/fator (interpolacao
+    bilinear). fator < 1 aproxima a energia do centro (gesto mais lento); fator > 1
+    afasta (mais rapido); o que sair da faixa de +-2 m/s e perdido. Depois o quadro
+    e renormalizado para somar 1, como no BVP oficial."""
+    n = q.shape[0]
+    c = (n - 1) / 2.0                        # centro da grade = velocidade zero
+    src = c + (np.arange(n) - c) / fator
+    yy, xx = np.meshgrid(src, src, indexing="ij")
+    r = map_coordinates(q, [yy, xx], order=1, mode="constant", cval=0.0)
+    s = r.sum()
+    return (r / s if s > 0 else r).astype(np.float32)
+
+
+def normaliza_tempo_widar(m, t_fixo, t_ref=T_REF_WIDAR):
+    """Gesto de T quadros (duracao t) -> duracao de referencia t0 = t_ref quadros:
+    velocidades multiplicadas por t/t0 e depois t_fixo quadros por reamostragem."""
+    T = m.shape[2]
+    fator = T / float(t_ref)
+    m = np.stack([escala_velocidade(m[:, :, k], fator) for k in range(T)], axis=2)
+    return reamostra_tempo(m, t_fixo)
+
+
 def carregar(path, t_fixo=T_FIXO, modo="pad", norm="sem"):
     m = sio.loadmat(path)["velocity_spectrum_ro"].astype(np.float32)  # (20,20,T)
     T = m.shape[2]
@@ -54,12 +101,12 @@ def carregar(path, t_fixo=T_FIXO, modo="pad", norm="sem"):
             m = m[:, :, :t_fixo]
         else:
             m = np.pad(m, ((0, 0), (0, 0), (0, t_fixo - T)))
-    else:  # reamostragem temporal linear (A1)
-        idx = np.linspace(0, T - 1, t_fixo)
-        lo = np.floor(idx).astype(int)
-        hi = np.minimum(lo + 1, T - 1)
-        w = (idx - lo).astype(np.float32)
-        m = m[:, :, lo] * (1 - w) + m[:, :, hi] * w
+    elif modo == "resample":   # reamostragem temporal simples (sem ajuste de velocidade)
+        m = reamostra_tempo(m, t_fixo)
+    elif modo == "widar":      # normalizacao temporal do Widar (com ajuste de velocidade)
+        m = normaliza_tempo_widar(m, t_fixo)
+    else:
+        raise ValueError(f"modo deve ser um de {MODOS}")
     if norm == "norm":    # A2: soma total da amostra = 1
         s = m.sum()
         if s > 0:
