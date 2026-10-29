@@ -1,0 +1,256 @@
+Cenario in | modelo cnn | modo widar | norm padr | seeds [42, 43, 44] | 1 fold(s) | 100 epocas
+
+in=aleatorio seed=42: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=42] modelo cnn: 230566 parametros
+  [in=aleatorio seed=42] ep   1 perda 1.5877 acc val 0.646 (2s)
+  [in=aleatorio seed=42] ep  10 perda 0.1828 acc val 0.841 (30s)
+  [in=aleatorio seed=42] ep  20 perda 0.0484 acc val 0.838 (66s)
+  [in=aleatorio seed=42] ep  30 perda 0.0334 acc val 0.847 (111s)
+  [in=aleatorio seed=42] ep  40 perda 0.0346 acc val 0.858 (152s)
+  [in=aleatorio seed=42] ep  50 perda 0.0449 acc val 0.852 (194s)
+  [in=aleatorio seed=42] ep  60 perda 0.0386 acc val 0.819 (234s)
+  [in=aleatorio seed=42] ep  70 perda 0.0172 acc val 0.825 (278s)
+  [in=aleatorio seed=42] ep  80 perda 0.0273 acc val 0.838 (320s)
+  [in=aleatorio seed=42] ep  90 perda 0.0233 acc val 0.836 (362s)
+  [in=aleatorio seed=42] ep 100 perda 0.0081 acc val 0.861 (405s)
+  [in=aleatorio seed=42] melhor epoca 18 (acc val 0.875) -> acc TESTE 0.8809 | F1 macro 0.8807
+
+in=aleatorio seed=43: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=43] modelo cnn: 230566 parametros
+  [in=aleatorio seed=43] ep   1 perda 1.6121 acc val 0.694 (4s)
+  [in=aleatorio seed=43] ep  10 perda 0.1959 acc val 0.889 (40s)
+  [in=aleatorio seed=43] ep  20 perda 0.0398 acc val 0.861 (78s)
+  [in=aleatorio seed=43] ep  30 perda 0.0314 acc val 0.861 (123s)
+  [in=aleatorio seed=43] ep  40 perda 0.0231 acc val 0.864 (161s)
+  [in=aleatorio seed=43] ep  50 perda 0.0169 acc val 0.880 (198s)
+  [in=aleatorio seed=43] ep  60 perda 0.0230 acc val 0.830 (284s)
+  [in=aleatorio seed=43] ep  70 perda 0.0167 acc val 0.855 (352s)
+  [in=aleatorio seed=43] ep  80 perda 0.0045 acc val 0.883 (416s)
+  [in=aleatorio seed=43] ep  90 perda 0.0255 acc val 0.844 (481s)
+  [in=aleatorio seed=43] ep 100 perda 0.0234 acc val 0.864 (546s)
+  [in=aleatorio seed=43] melhor epoca 10 (acc val 0.889) -> acc TESTE 0.8708 | F1 macro 0.8705
+
+in=aleatorio seed=44: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=44] modelo cnn: 230566 parametros
+  [in=aleatorio seed=44] ep   1 perda 1.6075 acc val 0.610 (5s)
+  [in=aleatorio seed=44] ep  10 perda 0.2416 acc val 0.836 (51s)
+  [in=aleatorio seed=44] ep  20 perda 0.0825 acc val 0.850 (128s)
+  [in=aleatorio seed=44] ep  30 perda 0.0389 acc val 0.844 (190s)
+  [in=aleatorio seed=44] ep  40 perda 0.0314 acc val 0.866 (256s)
+  [in=aleatorio seed=44] ep  50 perda 0.0355 acc val 0.858 (280s)
+  [in=aleatorio seed=44] ep  60 perda 0.0365 acc val 0.844 (300s)
+  [in=aleatorio seed=44] ep  70 perda 0.0123 acc val 0.850 (320s)
+  [in=aleatorio seed=44] ep  80 perda 0.0124 acc val 0.855 (340s)
+  [in=aleatorio seed=44] ep  90 perda 0.0315 acc val 0.836 (362s)
+  [in=aleatorio seed=44] ep 100 perda 0.0338 acc val 0.822 (382s)
+  [in=aleatorio seed=44] melhor epoca 36 (acc val 0.869) -> acc TESTE 0.8624 | F1 macro 0.8632
+
+================ RESUMO ================
+  fold aleatorio : acc 0.8714 +- 0.0075 (3 seed(s))
+  GERAL: acc 0.8714 +- 0.0075 | F1 macro 0.8715 +- 0.0072 (3 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[243   0   7  16  24   7]
+ [  1 273   0   3   7  13]
+ [ 11   1 264  13   4   4]
+ [  8   2   4 270   3  13]
+ [  8  19   0  11 257   2]
+ [  9  18   4   6  12 251]]
+Figura: resultados/figuras/cm_in_cnn_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario user | modelo cnn | modo widar | norm padr | seeds [42, 43, 44] | 4 fold(s) | 100 epocas
+
+user=user3 seed=42: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=42] modelo cnn: 230566 parametros
+  [user=user3 seed=42] ep   1 perda 1.4932 acc val 0.627 (3s)
+  [user=user3 seed=42] ep  10 perda 0.1526 acc val 0.809 (20s)
+  [user=user3 seed=42] ep  20 perda 0.0499 acc val 0.836 (39s)
+  [user=user3 seed=42] ep  30 perda 0.0285 acc val 0.830 (57s)
+  [user=user3 seed=42] ep  40 perda 0.0221 acc val 0.848 (76s)
+  [user=user3 seed=42] ep  50 perda 0.0362 acc val 0.827 (95s)
+  [user=user3 seed=42] ep  60 perda 0.0153 acc val 0.851 (114s)
+  [user=user3 seed=42] ep  70 perda 0.0076 acc val 0.848 (133s)
+  [user=user3 seed=42] ep  80 perda 0.0149 acc val 0.824 (152s)
+  [user=user3 seed=42] ep  90 perda 0.0046 acc val 0.842 (204s)
+  [user=user3 seed=42] ep 100 perda 0.0123 acc val 0.818 (262s)
+  [user=user3 seed=42] melhor epoca 87 (acc val 0.863) -> acc TESTE 0.8480 | F1 macro 0.8473
+
+user=user3 seed=43: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=43] modelo cnn: 230566 parametros
+  [user=user3 seed=43] ep   1 perda 1.6273 acc val 0.567 (4s)
+  [user=user3 seed=43] ep  10 perda 0.2630 acc val 0.860 (54s)
+  [user=user3 seed=43] ep  20 perda 0.0873 acc val 0.875 (89s)
+  [user=user3 seed=43] ep  30 perda 0.0444 acc val 0.872 (128s)
+  [user=user3 seed=43] ep  40 perda 0.0444 acc val 0.866 (168s)
+  [user=user3 seed=43] ep  50 perda 0.0252 acc val 0.875 (206s)
+  [user=user3 seed=43] ep  60 perda 0.0221 acc val 0.887 (245s)
+  [user=user3 seed=43] ep  70 perda 0.0425 acc val 0.884 (287s)
+  [user=user3 seed=43] ep  80 perda 0.0356 acc val 0.872 (327s)
+  [user=user3 seed=43] ep  90 perda 0.0096 acc val 0.899 (371s)
+  [user=user3 seed=43] ep 100 perda 0.0407 acc val 0.848 (411s)
+  [user=user3 seed=43] melhor epoca 85 (acc val 0.904) -> acc TESTE 0.8600 | F1 macro 0.8598
+
+user=user3 seed=44: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=44] modelo cnn: 230566 parametros
+  [user=user3 seed=44] ep   1 perda 1.6174 acc val 0.534 (4s)
+  [user=user3 seed=44] ep  10 perda 0.2116 acc val 0.833 (41s)
+  [user=user3 seed=44] ep  20 perda 0.0606 acc val 0.821 (85s)
+  [user=user3 seed=44] ep  30 perda 0.0364 acc val 0.821 (139s)
+  [user=user3 seed=44] ep  40 perda 0.0421 acc val 0.830 (194s)
+  [user=user3 seed=44] ep  50 perda 0.0238 acc val 0.815 (233s)
+  [user=user3 seed=44] ep  60 perda 0.0293 acc val 0.797 (284s)
+  [user=user3 seed=44] ep  70 perda 0.0310 acc val 0.836 (336s)
+  [user=user3 seed=44] ep  80 perda 0.0316 acc val 0.803 (377s)
+  [user=user3 seed=44] ep  90 perda 0.0246 acc val 0.791 (432s)
+  [user=user3 seed=44] ep 100 perda 0.0056 acc val 0.797 (502s)
+  [user=user3 seed=44] melhor epoca 24 (acc val 0.845) -> acc TESTE 0.8760 | F1 macro 0.8762
+
+user=user7 seed=42: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=42] modelo cnn: 230566 parametros
+  [user=user7 seed=42] ep   1 perda 1.5024 acc val 0.731 (7s)
+  [user=user7 seed=42] ep  10 perda 0.1506 acc val 0.857 (75s)
+  [user=user7 seed=42] ep  20 perda 0.0395 acc val 0.887 (151s)
+  [user=user7 seed=42] ep  30 perda 0.0234 acc val 0.872 (200s)
+  [user=user7 seed=42] ep  40 perda 0.0132 acc val 0.854 (258s)
+  [user=user7 seed=42] ep  50 perda 0.0271 acc val 0.821 (284s)
+  [user=user7 seed=42] ep  60 perda 0.0122 acc val 0.869 (310s)
+  [user=user7 seed=42] ep  70 perda 0.0189 acc val 0.842 (339s)
+  [user=user7 seed=42] ep  80 perda 0.0285 acc val 0.833 (382s)
+  [user=user7 seed=42] ep  90 perda 0.0060 acc val 0.857 (401s)
+  [user=user7 seed=42] ep 100 perda 0.0238 acc val 0.815 (420s)
+  [user=user7 seed=42] melhor epoca 20 (acc val 0.887) -> acc TESTE 0.8011 | F1 macro 0.8000
+
+user=user7 seed=43: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=43] modelo cnn: 230566 parametros
+  [user=user7 seed=43] ep   1 perda 1.5975 acc val 0.746 (2s)
+  [user=user7 seed=43] ep  10 perda 0.1668 acc val 0.878 (18s)
+  [user=user7 seed=43] ep  20 perda 0.0480 acc val 0.884 (37s)
+  [user=user7 seed=43] ep  30 perda 0.0332 acc val 0.890 (55s)
+  [user=user7 seed=43] ep  40 perda 0.0196 acc val 0.893 (73s)
+  [user=user7 seed=43] ep  50 perda 0.0150 acc val 0.869 (93s)
+  [user=user7 seed=43] ep  60 perda 0.0307 acc val 0.890 (111s)
+  [user=user7 seed=43] ep  70 perda 0.0187 acc val 0.907 (130s)
+  [user=user7 seed=43] ep  80 perda 0.0120 acc val 0.893 (153s)
+  [user=user7 seed=43] ep  90 perda 0.0121 acc val 0.878 (223s)
+  [user=user7 seed=43] ep 100 perda 0.0182 acc val 0.890 (262s)
+  [user=user7 seed=43] melhor epoca 70 (acc val 0.907) -> acc TESTE 0.7583 | F1 macro 0.7564
+
+user=user7 seed=44: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=44] modelo cnn: 230566 parametros
+  [user=user7 seed=44] ep   1 perda 1.5053 acc val 0.630 (3s)
+  [user=user7 seed=44] ep  10 perda 0.1432 acc val 0.863 (31s)
+  [user=user7 seed=44] ep  20 perda 0.0372 acc val 0.860 (60s)
+  [user=user7 seed=44] ep  30 perda 0.0157 acc val 0.893 (87s)
+  [user=user7 seed=44] ep  40 perda 0.0176 acc val 0.833 (115s)
+  [user=user7 seed=44] ep  50 perda 0.0157 acc val 0.845 (135s)
+  [user=user7 seed=44] ep  60 perda 0.0276 acc val 0.869 (153s)
+  [user=user7 seed=44] ep  70 perda 0.0235 acc val 0.854 (171s)
+  [user=user7 seed=44] ep  80 perda 0.0157 acc val 0.875 (190s)
+  [user=user7 seed=44] ep  90 perda 0.0112 acc val 0.863 (208s)
+  [user=user7 seed=44] ep 100 perda 0.0040 acc val 0.887 (227s)
+  [user=user7 seed=44] melhor epoca 30 (acc val 0.893) -> acc TESTE 0.7810 | F1 macro 0.7818
+
+user=user8 seed=42: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=42] modelo cnn: 230566 parametros
+  [user=user8 seed=42] ep   1 perda 1.5510 acc val 0.622 (2s)
+  [user=user8 seed=42] ep  10 perda 0.1835 acc val 0.863 (18s)
+  [user=user8 seed=42] ep  20 perda 0.0610 acc val 0.884 (40s)
+  [user=user8 seed=42] ep  30 perda 0.0333 acc val 0.899 (58s)
+  [user=user8 seed=42] ep  40 perda 0.0318 acc val 0.863 (77s)
+  [user=user8 seed=42] ep  50 perda 0.0222 acc val 0.869 (96s)
+  [user=user8 seed=42] ep  60 perda 0.0292 acc val 0.881 (114s)
+  [user=user8 seed=42] ep  70 perda 0.0179 acc val 0.890 (132s)
+  [user=user8 seed=42] ep  80 perda 0.0065 acc val 0.890 (151s)
+  [user=user8 seed=42] ep  90 perda 0.0145 acc val 0.884 (169s)
+  [user=user8 seed=42] ep 100 perda 0.0072 acc val 0.869 (188s)
+  [user=user8 seed=42] melhor epoca 36 (acc val 0.908) -> acc TESTE 0.7778 | F1 macro 0.7759
+
+user=user8 seed=43: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=43] modelo cnn: 230566 parametros
+  [user=user8 seed=43] ep   1 perda 1.5839 acc val 0.676 (2s)
+  [user=user8 seed=43] ep  10 perda 0.1578 acc val 0.899 (18s)
+  [user=user8 seed=43] ep  20 perda 0.0490 acc val 0.890 (37s)
+  [user=user8 seed=43] ep  30 perda 0.0538 acc val 0.881 (55s)
+  [user=user8 seed=43] ep  40 perda 0.0435 acc val 0.872 (74s)
+  [user=user8 seed=43] ep  50 perda 0.0373 acc val 0.872 (93s)
+  [user=user8 seed=43] ep  60 perda 0.0298 acc val 0.881 (113s)
+  [user=user8 seed=43] ep  70 perda 0.0281 acc val 0.878 (132s)
+  [user=user8 seed=43] ep  80 perda 0.0147 acc val 0.881 (151s)
+  [user=user8 seed=43] ep  90 perda 0.0396 acc val 0.893 (170s)
+  [user=user8 seed=43] ep 100 perda 0.0340 acc val 0.875 (190s)
+  [user=user8 seed=43] melhor epoca 13 (acc val 0.902) -> acc TESTE 0.7483 | F1 macro 0.7482
+
+user=user8 seed=44: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=44] modelo cnn: 230566 parametros
+  [user=user8 seed=44] ep   1 perda 1.6055 acc val 0.557 (2s)
+  [user=user8 seed=44] ep  10 perda 0.2171 acc val 0.827 (18s)
+  [user=user8 seed=44] ep  20 perda 0.0565 acc val 0.872 (37s)
+  [user=user8 seed=44] ep  30 perda 0.0433 acc val 0.860 (56s)
+  [user=user8 seed=44] ep  40 perda 0.0412 acc val 0.869 (75s)
+  [user=user8 seed=44] ep  50 perda 0.0316 acc val 0.866 (93s)
+  [user=user8 seed=44] ep  60 perda 0.0144 acc val 0.851 (112s)
+  [user=user8 seed=44] ep  70 perda 0.0513 acc val 0.863 (133s)
+  [user=user8 seed=44] ep  80 perda 0.0143 acc val 0.875 (151s)
+  [user=user8 seed=44] ep  90 perda 0.0255 acc val 0.872 (171s)
+  [user=user8 seed=44] ep 100 perda 0.0398 acc val 0.869 (190s)
+  [user=user8 seed=44] melhor epoca 28 (acc val 0.887) -> acc TESTE 0.7791 | F1 macro 0.7797
+
+user=user9 seed=42: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=42] modelo cnn: 230566 parametros
+  [user=user9 seed=42] ep   1 perda 1.4828 acc val 0.676 (2s)
+  [user=user9 seed=42] ep  10 perda 0.1977 acc val 0.887 (18s)
+  [user=user9 seed=42] ep  20 perda 0.0344 acc val 0.863 (36s)
+  [user=user9 seed=42] ep  30 perda 0.0435 acc val 0.884 (55s)
+  [user=user9 seed=42] ep  40 perda 0.0270 acc val 0.875 (73s)
+  [user=user9 seed=42] ep  50 perda 0.0131 acc val 0.896 (91s)
+  [user=user9 seed=42] ep  60 perda 0.0330 acc val 0.851 (110s)
+  [user=user9 seed=42] ep  70 perda 0.0192 acc val 0.842 (129s)
+  [user=user9 seed=42] ep  80 perda 0.0074 acc val 0.884 (147s)
+  [user=user9 seed=42] ep  90 perda 0.0099 acc val 0.869 (166s)
+  [user=user9 seed=42] ep 100 perda 0.0457 acc val 0.887 (186s)
+  [user=user9 seed=42] melhor epoca 25 (acc val 0.914) -> acc TESTE 0.8144 | F1 macro 0.8122
+
+user=user9 seed=43: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=43] modelo cnn: 230566 parametros
+  [user=user9 seed=43] ep   1 perda 1.5857 acc val 0.625 (2s)
+  [user=user9 seed=43] ep  10 perda 0.2070 acc val 0.857 (19s)
+  [user=user9 seed=43] ep  20 perda 0.0618 acc val 0.857 (45s)
+  [user=user9 seed=43] ep  30 perda 0.0317 acc val 0.860 (80s)
+  [user=user9 seed=43] ep  40 perda 0.0225 acc val 0.878 (98s)
+  [user=user9 seed=43] ep  50 perda 0.0224 acc val 0.872 (116s)
+  [user=user9 seed=43] ep  60 perda 0.0565 acc val 0.875 (135s)
+  [user=user9 seed=43] ep  70 perda 0.0367 acc val 0.851 (153s)
+  [user=user9 seed=43] ep  80 perda 0.0081 acc val 0.872 (176s)
+  [user=user9 seed=43] ep  90 perda 0.0081 acc val 0.875 (198s)
+  [user=user9 seed=43] ep 100 perda 0.0210 acc val 0.866 (217s)
+  [user=user9 seed=43] melhor epoca 18 (acc val 0.884) -> acc TESTE 0.8158 | F1 macro 0.8134
+
+user=user9 seed=44: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=44] modelo cnn: 230566 parametros
+  [user=user9 seed=44] ep   1 perda 1.5727 acc val 0.628 (2s)
+  [user=user9 seed=44] ep  10 perda 0.2377 acc val 0.869 (18s)
+  [user=user9 seed=44] ep  20 perda 0.0687 acc val 0.860 (38s)
+  [user=user9 seed=44] ep  30 perda 0.0516 acc val 0.848 (56s)
+  [user=user9 seed=44] ep  40 perda 0.0287 acc val 0.875 (75s)
+  [user=user9 seed=44] ep  50 perda 0.0184 acc val 0.854 (93s)
+  [user=user9 seed=44] ep  60 perda 0.0112 acc val 0.854 (113s)
+  [user=user9 seed=44] ep  70 perda 0.0257 acc val 0.836 (131s)
+  [user=user9 seed=44] ep  80 perda 0.0274 acc val 0.845 (150s)
+  [user=user9 seed=44] ep  90 perda 0.0211 acc val 0.860 (169s)
+  [user=user9 seed=44] ep 100 perda 0.0232 acc val 0.863 (188s)
+  [user=user9 seed=44] melhor epoca 13 (acc val 0.890) -> acc TESTE 0.7864 | F1 macro 0.7845
+
+================ RESUMO ================
+  fold user3     : acc 0.8613 +- 0.0115 (3 seed(s))
+  fold user7     : acc 0.7802 +- 0.0175 (3 seed(s))
+  fold user8     : acc 0.7684 +- 0.0142 (3 seed(s))
+  fold user9     : acc 0.8055 +- 0.0135 (3 seed(s))
+  GERAL: acc 0.8039 +- 0.0386 | F1 macro 0.8029 +- 0.0387 (12 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[1140   17   77   73   97   90]
+ [   7 1278    6   23  103   80]
+ [  82    6 1312   60   32    5]
+ [  63   21   98 1191   50   77]
+ [ 133   88   14   54 1150   58]
+ [  88  120   17   76   47 1152]]
+Figura: resultados/figuras/cm_user_cnn_widar_padr.png
+CSV: resultados/metricas/resultados.csv
