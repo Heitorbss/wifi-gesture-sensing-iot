@@ -2,14 +2,18 @@
 
 Uso (da raiz do projeto):
   python codigo/treino.py <in|user|pos|ori> <modelo> [pad|resample|widar] [sem|norm|padr]
-                       [--seeds 42 43 44] [--fold user8] [--epocas 100]
+                       [--seeds 42 43 44] [--fold user8] [--epocas N]
 
 Modelos:
   cnn       : CNN propria (quadros como canais)
   gru       : GRU propria (22 passos de 400 valores)
   cnngru    : CNN+GRU propria (CNN em cada quadro, GRU na sequencia)
-  sf_lenet  : Widar_LeNet original do SenseFi (codigo/modelos_sensefi.py)
-  sf_cnngru : Widar_CNN_GRU original do SenseFi (codigo/modelos_sensefi.py)
+  Modelos originais do SenseFi (codigo/modelos_sensefi.py, sem alteracoes):
+  sf_mlp, sf_lenet, sf_resnet18, sf_gru, sf_lstm, sf_bilstm, sf_cnngru
+  Receita de treino: os modelos sf_* usam o lote e as epocas do SenseFi para o
+  Widar (util.py/run.py): lote 64; epocas 30 (MLP), 100 (LeNet, ResNet18) e
+  200 (GRU, LSTM, BiLSTM, CNN+GRU). Os nossos usam lote 32 e 100 epocas.
+  --epocas, se informado, substitui o numero de epocas de qualquer modelo.
 Normalizacao: sem | norm (soma da amostra = 1) | padr (padronizacao do SenseFi)
 
 Mudancas em relacao a versao anterior:
@@ -37,7 +41,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from dataset_bvp import (indexar, BVPDataset, split_in_domain,
                          separar_validacao, folds_por, GESTOS, T_FIXO, NORMS, MODOS)
-from modelos_sensefi import Widar_LeNet, Widar_CNN_GRU
+from modelos_sensefi import (Widar_MLP, Widar_LeNet, Widar_ResNet18, Widar_GRU,
+                             Widar_LSTM, Widar_BiLSTM, Widar_CNN_GRU)
 
 SEED_SPLIT = 42
 BATCH = 32
@@ -99,9 +104,26 @@ MODELOS = {
     "cnn": lambda: CNN(),
     "gru": lambda: GRU(),
     "cnngru": lambda: CNNGRU(),
+    "sf_mlp": lambda: Widar_MLP(6),
     "sf_lenet": lambda: Widar_LeNet(6),
+    "sf_resnet18": lambda: Widar_ResNet18(6),
+    "sf_gru": lambda: Widar_GRU(6),
+    "sf_lstm": lambda: Widar_LSTM(6),
+    "sf_bilstm": lambda: Widar_BiLSTM(6),
     "sf_cnngru": lambda: Widar_CNN_GRU(6),
 }
+
+# Receita de treino do SenseFi para o Widar: (lote, epocas)
+RECEITA_SF = {
+    "sf_mlp": (64, 30),
+    "sf_lenet": (64, 100),
+    "sf_resnet18": (64, 100),
+    "sf_gru": (64, 200),
+    "sf_lstm": (64, 200),
+    "sf_bilstm": (64, 200),
+    "sf_cnngru": (64, 200),
+}
+RECEITA_NOSSA = (BATCH, 100)
 
 
 def avaliar(modelo, loader):
@@ -128,7 +150,7 @@ def metricas(y, p, n=6):
     return acc, cm, f1
 
 
-def treinar(nome_modelo, tr, va, te, seed, modo, norm, epocas, rotulo):
+def treinar(nome_modelo, tr, va, te, seed, modo, norm, epocas, rotulo, lote=BATCH):
     """Treina, escolhe a melhor epoca pela validacao e testa uma vez."""
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -137,11 +159,11 @@ def treinar(nome_modelo, tr, va, te, seed, modo, norm, epocas, rotulo):
     print(f"  [{rotulo}] modelo {nome_modelo}: {n_par} parametros", flush=True)
     g = torch.Generator().manual_seed(seed)
     ltr = DataLoader(BVPDataset(tr, modo=modo, norm=norm),
-                     batch_size=BATCH, shuffle=True, generator=g)
+                     batch_size=lote, shuffle=True, generator=g)
     lva = DataLoader(BVPDataset(va, modo=modo, norm=norm),
-                     batch_size=BATCH)
+                     batch_size=lote)
     lte = DataLoader(BVPDataset(te, modo=modo, norm=norm),
-                     batch_size=BATCH)
+                     batch_size=lote)
     opt = torch.optim.Adam(modelo.parameters(), lr=LR)
     perda = nn.CrossEntropyLoss()
 
@@ -231,14 +253,18 @@ def main():
     ap.add_argument("norm", nargs="?", default="sem", choices=list(NORMS))
     ap.add_argument("--seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--fold", default=None)
-    ap.add_argument("--epocas", type=int, default=100)
+    ap.add_argument("--epocas", type=int, default=None)
     a = ap.parse_args()
+    lote, epocas = RECEITA_SF.get(a.modelo, RECEITA_NOSSA)
+    if a.epocas is not None:
+        epocas = a.epocas
+    a.epocas = epocas
 
     itens = indexar()
     folds = montar_folds(itens, a.cenario, a.fold)
     print(f"Cenario {a.cenario} | modelo {a.modelo} | modo {a.modo} | "
           f"norm {a.norm} | seeds {a.seeds} | {len(folds)} fold(s) | "
-          f"{a.epocas} epocas")
+          f"{a.epocas} epocas | lote {lote}")
 
     resultados = []
     cm_total = np.zeros((6, 6), dtype=int)
@@ -248,7 +274,7 @@ def main():
             rotulo = f"{a.cenario}={valor} seed={seed}"
             print(f"\n{rotulo}: {len(tr)} treino / {len(va)} val / {len(te)} teste")
             r = treinar(a.modelo, tr, va, te, seed, a.modo, a.norm,
-                        a.epocas, rotulo)
+                        a.epocas, rotulo, lote)
             cm_total += r["cm"]
             resultados.append((valor, r))
             linha = {"data_hora": datetime.now().strftime("%Y-%m-%d %H:%M"),
