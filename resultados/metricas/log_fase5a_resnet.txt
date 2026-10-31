@@ -1,0 +1,59 @@
+Cenario in | modelo sf_resnet18 | modo widar | norm padr | seeds [42, 43, 44] | 1 fold(s) | 100 epocas | lote 64
+
+in=aleatorio seed=42: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=42] modelo sf_resnet18: 11184167 parametros
+  [in=aleatorio seed=42] ep   1 perda 1.6392 acc val 0.181 (42s)
+  [in=aleatorio seed=42] ep  10 perda 0.1451 acc val 0.577 (406s)
+  [in=aleatorio seed=42] ep  20 perda 0.0741 acc val 0.487 (839s)
+  [in=aleatorio seed=42] ep  30 perda 0.0735 acc val 0.635 (1282s)
+  [in=aleatorio seed=42] ep  40 perda 0.0147 acc val 0.733 (1737s)
+  [in=aleatorio seed=42] ep  50 perda 0.0414 acc val 0.663 (2186s)
+  [in=aleatorio seed=42] ep  60 perda 0.0049 acc val 0.752 (2642s)
+  [in=aleatorio seed=42] ep  70 perda 0.0148 acc val 0.744 (3088s)
+  [in=aleatorio seed=42] ep  80 perda 0.0192 acc val 0.663 (3544s)
+  [in=aleatorio seed=42] ep  90 perda 0.0105 acc val 0.624 (3996s)
+  [in=aleatorio seed=42] ep 100 perda 0.0391 acc val 0.657 (4448s)
+  [in=aleatorio seed=42] melhor epoca 61 (acc val 0.763) -> acc TESTE 0.7701 | F1 macro 0.7701
+
+in=aleatorio seed=43: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=43] modelo sf_resnet18: 11184167 parametros
+  [in=aleatorio seed=43] ep   1 perda 1.4704 acc val 0.217 (45s)
+  [in=aleatorio seed=43] ep  10 perda 0.1526 acc val 0.641 (541s)
+  [in=aleatorio seed=43] ep  20 perda 0.0545 acc val 0.318 (1149s)
+  [in=aleatorio seed=43] ep  30 perda 0.0451 acc val 0.674 (1574s)
+  [in=aleatorio seed=43] ep  40 perda 0.0334 acc val 0.660 (2033s)
+  [in=aleatorio seed=43] ep  50 perda 0.0349 acc val 0.465 (2445s)
+  [in=aleatorio seed=43] ep  60 perda 0.0158 acc val 0.713 (2846s)
+  [in=aleatorio seed=43] ep  70 perda 0.0238 acc val 0.733 (3245s)
+  [in=aleatorio seed=43] ep  80 perda 0.0247 acc val 0.669 (3646s)
+  [in=aleatorio seed=43] ep  90 perda 0.0139 acc val 0.669 (4042s)
+  [in=aleatorio seed=43] ep 100 perda 0.0408 acc val 0.579 (4446s)
+  [in=aleatorio seed=43] melhor epoca 93 (acc val 0.755) -> acc TESTE 0.7383 | F1 macro 0.7368
+
+in=aleatorio seed=44: 2040 treino / 359 val / 596 teste
+  [in=aleatorio seed=44] modelo sf_resnet18: 11184167 parametros
+  [in=aleatorio seed=44] ep   1 perda 1.4463 acc val 0.301 (41s)
+  [in=aleatorio seed=44] ep  10 perda 0.1862 acc val 0.682 (394s)
+  [in=aleatorio seed=44] ep  20 perda 0.1521 acc val 0.638 (781s)
+  [in=aleatorio seed=44] ep  30 perda 0.0399 acc val 0.577 (1180s)
+  [in=aleatorio seed=44] ep  40 perda 0.0220 acc val 0.780 (1582s)
+  [in=aleatorio seed=44] ep  50 perda 0.0269 acc val 0.666 (1981s)
+  [in=aleatorio seed=44] ep  60 perda 0.0160 acc val 0.735 (2411s)
+  [in=aleatorio seed=44] ep  70 perda 0.0034 acc val 0.777 (2857s)
+  [in=aleatorio seed=44] ep  80 perda 0.0306 acc val 0.610 (3313s)
+  [in=aleatorio seed=44] ep  90 perda 0.0055 acc val 0.760 (3763s)
+  [in=aleatorio seed=44] ep 100 perda 0.0001 acc val 0.799 (4183s)
+  [in=aleatorio seed=44] melhor epoca 98 (acc val 0.802) -> acc TESTE 0.8104 | F1 macro 0.8099
+
+================ RESUMO ================
+  fold aleatorio : acc 0.7729 +- 0.0295 (3 seed(s))
+  GERAL: acc 0.7729 +- 0.0295 | F1 macro 0.7723 +- 0.0299 (3 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[215   4  16  19  27  16]
+ [  4 261   1   4  11  16]
+ [ 23   2 236  25   6   5]
+ [ 13   6  21 233   4  23]
+ [ 22  22   2  18 222  11]
+ [ 30  19   4  17  15 215]]
+Figura: resultados/figuras/cm_in_sf_resnet18_widar_padr.png
+CSV: resultados/metricas/resultados.csv
