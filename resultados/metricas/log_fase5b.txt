@@ -1,0 +1,1072 @@
+Cenario user | modelo sf_mlp | modo widar | norm padr | seeds [42, 43, 44] | 4 fold(s) | 30 epocas | lote 64
+
+user=user3 seed=42: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=42] modelo sf_mlp: 9144198 parametros
+  [user=user3 seed=42] ep   1 perda 1.0206 acc val 0.696 (4s)
+  [user=user3 seed=42] ep  10 perda 0.0009 acc val 0.803 (42s)
+  [user=user3 seed=42] ep  20 perda 0.0003 acc val 0.806 (90s)
+  [user=user3 seed=42] ep  30 perda 0.0001 acc val 0.812 (142s)
+  [user=user3 seed=42] melhor epoca 2 (acc val 0.830) -> acc TESTE 0.8120 | F1 macro 0.8095
+
+user=user3 seed=43: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=43] modelo sf_mlp: 9144198 parametros
+  [user=user3 seed=43] ep   1 perda 1.1752 acc val 0.773 (4s)
+  [user=user3 seed=43] ep  10 perda 0.0014 acc val 0.830 (41s)
+  [user=user3 seed=43] ep  20 perda 0.0003 acc val 0.833 (93s)
+  [user=user3 seed=43] ep  30 perda 0.0001 acc val 0.830 (157s)
+  [user=user3 seed=43] melhor epoca 13 (acc val 0.845) -> acc TESTE 0.8187 | F1 macro 0.8180
+
+user=user3 seed=44: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=44] modelo sf_mlp: 9144198 parametros
+  [user=user3 seed=44] ep   1 perda 1.2090 acc val 0.755 (5s)
+  [user=user3 seed=44] ep  10 perda 0.0020 acc val 0.809 (48s)
+  [user=user3 seed=44] ep  20 perda 0.0005 acc val 0.809 (96s)
+  [user=user3 seed=44] ep  30 perda 0.0002 acc val 0.809 (158s)
+  [user=user3 seed=44] melhor epoca 4 (acc val 0.812) -> acc TESTE 0.8000 | F1 macro 0.7983
+
+user=user7 seed=42: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=42] modelo sf_mlp: 9144198 parametros
+  [user=user7 seed=42] ep   1 perda 1.0475 acc val 0.815 (5s)
+  [user=user7 seed=42] ep  10 perda 0.0009 acc val 0.854 (46s)
+  [user=user7 seed=42] ep  20 perda 0.0002 acc val 0.848 (94s)
+  [user=user7 seed=42] ep  30 perda 0.0000 acc val 0.854 (154s)
+  [user=user7 seed=42] melhor epoca 8 (acc val 0.860) -> acc TESTE 0.7650 | F1 macro 0.7640
+
+user=user7 seed=43: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=43] modelo sf_mlp: 9144198 parametros
+  [user=user7 seed=43] ep   1 perda 1.1705 acc val 0.770 (5s)
+  [user=user7 seed=43] ep  10 perda 0.0015 acc val 0.869 (49s)
+  [user=user7 seed=43] ep  20 perda 0.0003 acc val 0.872 (96s)
+  [user=user7 seed=43] ep  30 perda 0.0001 acc val 0.875 (159s)
+  [user=user7 seed=43] melhor epoca 23 (acc val 0.878) -> acc TESTE 0.7717 | F1 macro 0.7708
+
+user=user7 seed=44: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=44] modelo sf_mlp: 9144198 parametros
+  [user=user7 seed=44] ep   1 perda 1.0957 acc val 0.767 (5s)
+  [user=user7 seed=44] ep  10 perda 0.0010 acc val 0.878 (52s)
+  [user=user7 seed=44] ep  20 perda 0.0002 acc val 0.875 (149s)
+  [user=user7 seed=44] ep  30 perda 0.0000 acc val 0.875 (213s)
+  [user=user7 seed=44] melhor epoca 25 (acc val 0.884) -> acc TESTE 0.7664 | F1 macro 0.7651
+
+user=user8 seed=42: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=42] modelo sf_mlp: 9144198 parametros
+  [user=user8 seed=42] ep   1 perda 1.1818 acc val 0.682 (5s)
+  [user=user8 seed=42] ep  10 perda 0.0017 acc val 0.863 (46s)
+  [user=user8 seed=42] ep  20 perda 0.0003 acc val 0.863 (92s)
+  [user=user8 seed=42] ep  30 perda 0.0001 acc val 0.860 (152s)
+  [user=user8 seed=42] melhor epoca 7 (acc val 0.869) -> acc TESTE 0.7416 | F1 macro 0.7394
+
+user=user8 seed=43: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=43] modelo sf_mlp: 9144198 parametros
+  [user=user8 seed=43] ep   1 perda 1.0873 acc val 0.833 (5s)
+  [user=user8 seed=43] ep  10 perda 0.0011 acc val 0.881 (46s)
+  [user=user8 seed=43] ep  20 perda 0.0002 acc val 0.875 (92s)
+  [user=user8 seed=43] ep  30 perda 0.0000 acc val 0.884 (153s)
+  [user=user8 seed=43] melhor epoca 14 (acc val 0.887) -> acc TESTE 0.7497 | F1 macro 0.7476
+
+user=user8 seed=44: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=44] modelo sf_mlp: 9144198 parametros
+  [user=user8 seed=44] ep   1 perda 1.0853 acc val 0.753 (5s)
+  [user=user8 seed=44] ep  10 perda 0.0014 acc val 0.851 (48s)
+  [user=user8 seed=44] ep  20 perda 0.0003 acc val 0.851 (103s)
+  [user=user8 seed=44] ep  30 perda 0.0001 acc val 0.836 (164s)
+  [user=user8 seed=44] melhor epoca 3 (acc val 0.869) -> acc TESTE 0.7510 | F1 macro 0.7506
+
+user=user9 seed=42: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=42] modelo sf_mlp: 9144198 parametros
+  [user=user9 seed=42] ep   1 perda 0.9695 acc val 0.815 (7s)
+  [user=user9 seed=42] ep  10 perda 0.0009 acc val 0.869 (49s)
+  [user=user9 seed=42] ep  20 perda 0.0002 acc val 0.869 (98s)
+  [user=user9 seed=42] ep  30 perda 0.0001 acc val 0.863 (157s)
+  [user=user9 seed=42] melhor epoca 12 (acc val 0.878) -> acc TESTE 0.7904 | F1 macro 0.7894
+
+user=user9 seed=43: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=43] modelo sf_mlp: 9144198 parametros
+  [user=user9 seed=43] ep   1 perda 1.1728 acc val 0.792 (5s)
+  [user=user9 seed=43] ep  10 perda 0.0016 acc val 0.884 (54s)
+  [user=user9 seed=43] ep  20 perda 0.0002 acc val 0.875 (102s)
+  [user=user9 seed=43] ep  30 perda 0.0000 acc val 0.869 (170s)
+  [user=user9 seed=43] melhor epoca 6 (acc val 0.896) -> acc TESTE 0.8091 | F1 macro 0.8091
+
+user=user9 seed=44: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=44] modelo sf_mlp: 9144198 parametros
+  [user=user9 seed=44] ep   1 perda 1.1709 acc val 0.821 (5s)
+  [user=user9 seed=44] ep  10 perda 0.0013 acc val 0.869 (51s)
+  [user=user9 seed=44] ep  20 perda 0.0002 acc val 0.860 (117s)
+  [user=user9 seed=44] ep  30 perda 0.0000 acc val 0.851 (195s)
+  [user=user9 seed=44] melhor epoca 9 (acc val 0.875) -> acc TESTE 0.7997 | F1 macro 0.7991
+
+================ RESUMO ================
+  fold user3     : acc 0.8102 +- 0.0077 (3 seed(s))
+  fold user7     : acc 0.7677 +- 0.0029 (3 seed(s))
+  fold user8     : acc 0.7474 +- 0.0041 (3 seed(s))
+  fold user9     : acc 0.7997 +- 0.0076 (3 seed(s))
+  GERAL: acc 0.7813 +- 0.0257 | F1 macro 0.7801 +- 0.0259 (12 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[1093   25   63   72  159   82]
+ [  17 1281    6   22   81   90]
+ [  73    3 1319   62   22   18]
+ [ 108   24  131 1095   59   83]
+ [ 190  106   14   42 1068   77]
+ [  97  119   11   70   39 1164]]
+Figura: resultados/figuras/cm_user_sf_mlp_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario pos | modelo sf_mlp | modo widar | norm padr | seeds [42, 43, 44] | 5 fold(s) | 30 epocas | lote 64
+
+pos=1 seed=42: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=42] modelo sf_mlp: 9144198 parametros
+  [pos=1 seed=42] ep   1 perda 1.0175 acc val 0.824 (5s)
+  [pos=1 seed=42] ep  10 perda 0.0011 acc val 0.877 (67s)
+  [pos=1 seed=42] ep  20 perda 0.0002 acc val 0.880 (119s)
+  [pos=1 seed=42] ep  30 perda 0.0001 acc val 0.871 (205s)
+  [pos=1 seed=42] melhor epoca 7 (acc val 0.885) -> acc TESTE 0.7893 | F1 macro 0.7889
+
+pos=1 seed=43: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=43] modelo sf_mlp: 9144198 parametros
+  [pos=1 seed=43] ep   1 perda 1.1119 acc val 0.835 (6s)
+  [pos=1 seed=43] ep  10 perda 0.0015 acc val 0.888 (66s)
+  [pos=1 seed=43] ep  20 perda 0.0003 acc val 0.894 (138s)
+  [pos=1 seed=43] ep  30 perda 0.0001 acc val 0.888 (218s)
+  [pos=1 seed=43] melhor epoca 5 (acc val 0.905) -> acc TESTE 0.7993 | F1 macro 0.7996
+
+pos=1 seed=44: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=44] modelo sf_mlp: 9144198 parametros
+  [pos=1 seed=44] ep   1 perda 1.0307 acc val 0.829 (8s)
+  [pos=1 seed=44] ep  10 perda 0.0010 acc val 0.871 (65s)
+  [pos=1 seed=44] ep  20 perda 0.0002 acc val 0.866 (122s)
+  [pos=1 seed=44] ep  30 perda 0.0001 acc val 0.866 (215s)
+  [pos=1 seed=44] melhor epoca 7 (acc val 0.871) -> acc TESTE 0.8043 | F1 macro 0.8032
+
+pos=2 seed=42: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=42] modelo sf_mlp: 9144198 parametros
+  [pos=2 seed=42] ep   1 perda 1.1976 acc val 0.798 (9s)
+  [pos=2 seed=42] ep  10 perda 0.0010 acc val 0.888 (64s)
+  [pos=2 seed=42] ep  20 perda 0.0002 acc val 0.885 (125s)
+  [pos=2 seed=42] ep  30 perda 0.0001 acc val 0.885 (200s)
+  [pos=2 seed=42] melhor epoca 7 (acc val 0.905) -> acc TESTE 0.7830 | F1 macro 0.7839
+
+pos=2 seed=43: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=43] modelo sf_mlp: 9144198 parametros
+  [pos=2 seed=43] ep   1 perda 1.0847 acc val 0.882 (5s)
+  [pos=2 seed=43] ep  10 perda 0.0011 acc val 0.905 (55s)
+  [pos=2 seed=43] ep  20 perda 0.0002 acc val 0.905 (105s)
+  [pos=2 seed=43] ep  30 perda 0.0001 acc val 0.896 (167s)
+  [pos=2 seed=43] melhor epoca 6 (acc val 0.910) -> acc TESTE 0.7780 | F1 macro 0.7778
+
+pos=2 seed=44: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=44] modelo sf_mlp: 9144198 parametros
+  [pos=2 seed=44] ep   1 perda 1.2084 acc val 0.776 (5s)
+  [pos=2 seed=44] ep  10 perda 0.0021 acc val 0.866 (50s)
+  [pos=2 seed=44] ep  20 perda 0.0005 acc val 0.871 (99s)
+  [pos=2 seed=44] ep  30 perda 0.0001 acc val 0.868 (166s)
+  [pos=2 seed=44] melhor epoca 28 (acc val 0.874) -> acc TESTE 0.7763 | F1 macro 0.7768
+
+pos=3 seed=42: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=42] modelo sf_mlp: 9144198 parametros
+  [pos=3 seed=42] ep   1 perda 1.1177 acc val 0.768 (5s)
+  [pos=3 seed=42] ep  10 perda 0.0014 acc val 0.872 (53s)
+  [pos=3 seed=42] ep  20 perda 0.0003 acc val 0.880 (112s)
+  [pos=3 seed=42] ep  30 perda 0.0001 acc val 0.872 (189s)
+  [pos=3 seed=42] melhor epoca 3 (acc val 0.880) -> acc TESTE 0.8127 | F1 macro 0.8120
+
+pos=3 seed=43: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=43] modelo sf_mlp: 9144198 parametros
+  [pos=3 seed=43] ep   1 perda 1.2412 acc val 0.763 (8s)
+  [pos=3 seed=43] ep  10 perda 0.0019 acc val 0.885 (60s)
+  [pos=3 seed=43] ep  20 perda 0.0005 acc val 0.883 (121s)
+  [pos=3 seed=43] ep  30 perda 0.0002 acc val 0.883 (187s)
+  [pos=3 seed=43] melhor epoca 10 (acc val 0.885) -> acc TESTE 0.8378 | F1 macro 0.8385
+
+pos=3 seed=44: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=44] modelo sf_mlp: 9144198 parametros
+  [pos=3 seed=44] ep   1 perda 1.2434 acc val 0.802 (5s)
+  [pos=3 seed=44] ep  10 perda 0.0017 acc val 0.852 (49s)
+  [pos=3 seed=44] ep  20 perda 0.0003 acc val 0.855 (100s)
+  [pos=3 seed=44] ep  30 perda 0.0001 acc val 0.855 (168s)
+  [pos=3 seed=44] melhor epoca 9 (acc val 0.860) -> acc TESTE 0.8344 | F1 macro 0.8343
+
+pos=4 seed=42: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=42] modelo sf_mlp: 9144198 parametros
+  [pos=4 seed=42] ep   1 perda 1.1197 acc val 0.795 (5s)
+  [pos=4 seed=42] ep  10 perda 0.0014 acc val 0.834 (48s)
+  [pos=4 seed=42] ep  20 perda 0.0004 acc val 0.837 (96s)
+  [pos=4 seed=42] ep  30 perda 0.0001 acc val 0.834 (160s)
+  [pos=4 seed=42] melhor epoca 8 (acc val 0.837) -> acc TESTE 0.8367 | F1 macro 0.8352
+
+pos=4 seed=43: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=43] modelo sf_mlp: 9144198 parametros
+  [pos=4 seed=43] ep   1 perda 1.2244 acc val 0.801 (5s)
+  [pos=4 seed=43] ep  10 perda 0.0018 acc val 0.848 (49s)
+  [pos=4 seed=43] ep  20 perda 0.0004 acc val 0.851 (98s)
+  [pos=4 seed=43] ep  30 perda 0.0001 acc val 0.851 (163s)
+  [pos=4 seed=43] melhor epoca 14 (acc val 0.851) -> acc TESTE 0.8417 | F1 macro 0.8405
+
+pos=4 seed=44: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=44] modelo sf_mlp: 9144198 parametros
+  [pos=4 seed=44] ep   1 perda 1.2866 acc val 0.803 (5s)
+  [pos=4 seed=44] ep  10 perda 0.0020 acc val 0.829 (48s)
+  [pos=4 seed=44] ep  20 perda 0.0005 acc val 0.834 (96s)
+  [pos=4 seed=44] ep  30 perda 0.0002 acc val 0.831 (163s)
+  [pos=4 seed=44] melhor epoca 6 (acc val 0.837) -> acc TESTE 0.8467 | F1 macro 0.8457
+
+pos=5 seed=42: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=42] modelo sf_mlp: 9144198 parametros
+  [pos=5 seed=42] ep   1 perda 1.1155 acc val 0.733 (5s)
+  [pos=5 seed=42] ep  10 perda 0.0013 acc val 0.820 (49s)
+  [pos=5 seed=42] ep  20 perda 0.0003 acc val 0.823 (98s)
+  [pos=5 seed=42] ep  30 perda 0.0001 acc val 0.823 (161s)
+  [pos=5 seed=42] melhor epoca 2 (acc val 0.829) -> acc TESTE 0.8717 | F1 macro 0.8725
+
+pos=5 seed=43: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=43] modelo sf_mlp: 9144198 parametros
+  [pos=5 seed=43] ep   1 perda 1.1767 acc val 0.787 (5s)
+  [pos=5 seed=43] ep  10 perda 0.0012 acc val 0.854 (48s)
+  [pos=5 seed=43] ep  20 perda 0.0003 acc val 0.846 (95s)
+  [pos=5 seed=43] ep  30 perda 0.0002 acc val 0.843 (160s)
+  [pos=5 seed=43] melhor epoca 2 (acc val 0.857) -> acc TESTE 0.8950 | F1 macro 0.8948
+
+pos=5 seed=44: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=44] modelo sf_mlp: 9144198 parametros
+  [pos=5 seed=44] ep   1 perda 1.2706 acc val 0.756 (5s)
+  [pos=5 seed=44] ep  10 perda 0.0022 acc val 0.846 (49s)
+  [pos=5 seed=44] ep  20 perda 0.0005 acc val 0.846 (97s)
+  [pos=5 seed=44] ep  30 perda 0.0002 acc val 0.851 (164s)
+  [pos=5 seed=44] melhor epoca 27 (acc val 0.851) -> acc TESTE 0.8950 | F1 macro 0.8951
+
+================ RESUMO ================
+  fold 1         : acc 0.7977 +- 0.0063 (3 seed(s))
+  fold 2         : acc 0.7791 +- 0.0028 (3 seed(s))
+  fold 3         : acc 0.8283 +- 0.0111 (3 seed(s))
+  fold 4         : acc 0.8417 +- 0.0041 (3 seed(s))
+  fold 5         : acc 0.8872 +- 0.0110 (3 seed(s))
+  GERAL: acc 0.8268 +- 0.0382 | F1 macro 0.8266 +- 0.0382 (15 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[1152   22   59   80  128   53]
+ [  12 1305    3   19   75   83]
+ [  54    0 1362   50   17   14]
+ [  99   17   63 1206   52   63]
+ [ 118   66   11   37 1219   46]
+ [  90  101   21   65   38 1185]]
+Figura: resultados/figuras/cm_pos_sf_mlp_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario ori | modelo sf_mlp | modo widar | norm padr | seeds [42, 43, 44] | 5 fold(s) | 30 epocas | lote 64
+
+ori=1 seed=42: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=42] modelo sf_mlp: 9144198 parametros
+  [ori=1 seed=42] ep   1 perda 0.9863 acc val 0.838 (5s)
+  [ori=1 seed=42] ep  10 perda 0.0011 acc val 0.885 (48s)
+  [ori=1 seed=42] ep  20 perda 0.0003 acc val 0.885 (95s)
+  [ori=1 seed=42] ep  30 perda 0.0001 acc val 0.880 (156s)
+  [ori=1 seed=42] melhor epoca 5 (acc val 0.888) -> acc TESTE 0.6237 | F1 macro 0.6226
+
+ori=1 seed=43: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=43] modelo sf_mlp: 9144198 parametros
+  [ori=1 seed=43] ep   1 perda 1.0522 acc val 0.798 (5s)
+  [ori=1 seed=43] ep  10 perda 0.0012 acc val 0.871 (49s)
+  [ori=1 seed=43] ep  20 perda 0.0003 acc val 0.877 (96s)
+  [ori=1 seed=43] ep  30 perda 0.0001 acc val 0.877 (157s)
+  [ori=1 seed=43] melhor epoca 5 (acc val 0.885) -> acc TESTE 0.6254 | F1 macro 0.6253
+
+ori=1 seed=44: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=44] modelo sf_mlp: 9144198 parametros
+  [ori=1 seed=44] ep   1 perda 1.0376 acc val 0.793 (5s)
+  [ori=1 seed=44] ep  10 perda 0.0015 acc val 0.874 (47s)
+  [ori=1 seed=44] ep  20 perda 0.0003 acc val 0.871 (96s)
+  [ori=1 seed=44] ep  30 perda 0.0001 acc val 0.874 (159s)
+  [ori=1 seed=44] melhor epoca 4 (acc val 0.877) -> acc TESTE 0.6338 | F1 macro 0.6353
+
+ori=2 seed=42: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=42] modelo sf_mlp: 9144198 parametros
+  [ori=2 seed=42] ep   1 perda 1.1245 acc val 0.761 (5s)
+  [ori=2 seed=42] ep  10 perda 0.0016 acc val 0.831 (47s)
+  [ori=2 seed=42] ep  20 perda 0.0003 acc val 0.826 (94s)
+  [ori=2 seed=42] ep  30 perda 0.0001 acc val 0.826 (155s)
+  [ori=2 seed=42] melhor epoca 5 (acc val 0.843) -> acc TESTE 0.8367 | F1 macro 0.8361
+
+ori=2 seed=43: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=43] modelo sf_mlp: 9144198 parametros
+  [ori=2 seed=43] ep   1 perda 1.1416 acc val 0.772 (5s)
+  [ori=2 seed=43] ep  10 perda 0.0014 acc val 0.851 (47s)
+  [ori=2 seed=43] ep  20 perda 0.0003 acc val 0.846 (93s)
+  [ori=2 seed=43] ep  30 perda 0.0001 acc val 0.843 (158s)
+  [ori=2 seed=43] melhor epoca 4 (acc val 0.860) -> acc TESTE 0.8567 | F1 macro 0.8567
+
+ori=2 seed=44: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=44] modelo sf_mlp: 9144198 parametros
+  [ori=2 seed=44] ep   1 perda 1.2795 acc val 0.744 (5s)
+  [ori=2 seed=44] ep  10 perda 0.0020 acc val 0.879 (46s)
+  [ori=2 seed=44] ep  20 perda 0.0003 acc val 0.868 (98s)
+  [ori=2 seed=44] ep  30 perda 0.0001 acc val 0.874 (165s)
+  [ori=2 seed=44] melhor epoca 10 (acc val 0.879) -> acc TESTE 0.8633 | F1 macro 0.8638
+
+ori=3 seed=42: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=42] modelo sf_mlp: 9144198 parametros
+  [ori=3 seed=42] ep   1 perda 1.0996 acc val 0.763 (5s)
+  [ori=3 seed=42] ep  10 perda 0.0011 acc val 0.846 (48s)
+  [ori=3 seed=42] ep  20 perda 0.0002 acc val 0.846 (97s)
+  [ori=3 seed=42] ep  30 perda 0.0001 acc val 0.835 (159s)
+  [ori=3 seed=42] melhor epoca 7 (acc val 0.855) -> acc TESTE 0.8144 | F1 macro 0.8152
+
+ori=3 seed=43: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=43] modelo sf_mlp: 9144198 parametros
+  [ori=3 seed=43] ep   1 perda 1.1317 acc val 0.771 (5s)
+  [ori=3 seed=43] ep  10 perda 0.0017 acc val 0.863 (49s)
+  [ori=3 seed=43] ep  20 perda 0.0003 acc val 0.866 (98s)
+  [ori=3 seed=43] ep  30 perda 0.0001 acc val 0.852 (162s)
+  [ori=3 seed=43] melhor epoca 15 (acc val 0.872) -> acc TESTE 0.7809 | F1 macro 0.7797
+
+ori=3 seed=44: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=44] modelo sf_mlp: 9144198 parametros
+  [ori=3 seed=44] ep   1 perda 1.2366 acc val 0.804 (5s)
+  [ori=3 seed=44] ep  10 perda 0.0022 acc val 0.841 (49s)
+  [ori=3 seed=44] ep  20 perda 0.0003 acc val 0.849 (99s)
+  [ori=3 seed=44] ep  30 perda 0.0001 acc val 0.858 (165s)
+  [ori=3 seed=44] melhor epoca 27 (acc val 0.860) -> acc TESTE 0.7993 | F1 macro 0.8005
+
+ori=4 seed=42: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=42] modelo sf_mlp: 9144198 parametros
+  [ori=4 seed=42] ep   1 perda 1.1508 acc val 0.764 (5s)
+  [ori=4 seed=42] ep  10 perda 0.0016 acc val 0.848 (48s)
+  [ori=4 seed=42] ep  20 perda 0.0003 acc val 0.843 (95s)
+  [ori=4 seed=42] ep  30 perda 0.0001 acc val 0.837 (160s)
+  [ori=4 seed=42] melhor epoca 6 (acc val 0.868) -> acc TESTE 0.7450 | F1 macro 0.7370
+
+ori=4 seed=43: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=43] modelo sf_mlp: 9144198 parametros
+  [ori=4 seed=43] ep   1 perda 1.1544 acc val 0.820 (5s)
+  [ori=4 seed=43] ep  10 perda 0.0015 acc val 0.876 (50s)
+  [ori=4 seed=43] ep  20 perda 0.0003 acc val 0.876 (98s)
+  [ori=4 seed=43] ep  30 perda 0.0001 acc val 0.876 (163s)
+  [ori=4 seed=43] melhor epoca 11 (acc val 0.882) -> acc TESTE 0.7500 | F1 macro 0.7460
+
+ori=4 seed=44: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=44] modelo sf_mlp: 9144198 parametros
+  [ori=4 seed=44] ep   1 perda 1.2638 acc val 0.798 (5s)
+  [ori=4 seed=44] ep  10 perda 0.0017 acc val 0.862 (48s)
+  [ori=4 seed=44] ep  20 perda 0.0004 acc val 0.865 (96s)
+  [ori=4 seed=44] ep  30 perda 0.0002 acc val 0.865 (163s)
+  [ori=4 seed=44] melhor epoca 5 (acc val 0.882) -> acc TESTE 0.7417 | F1 macro 0.7331
+
+ori=5 seed=42: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=42] modelo sf_mlp: 9144198 parametros
+  [ori=5 seed=42] ep   1 perda 1.0635 acc val 0.765 (5s)
+  [ori=5 seed=42] ep  10 perda 0.0011 acc val 0.846 (49s)
+  [ori=5 seed=42] ep  20 perda 0.0003 acc val 0.846 (97s)
+  [ori=5 seed=42] ep  30 perda 0.0001 acc val 0.846 (160s)
+  [ori=5 seed=42] melhor epoca 8 (acc val 0.854) -> acc TESTE 0.6244 | F1 macro 0.6220
+
+ori=5 seed=43: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=43] modelo sf_mlp: 9144198 parametros
+  [ori=5 seed=43] ep   1 perda 0.9886 acc val 0.824 (5s)
+  [ori=5 seed=43] ep  10 perda 0.0013 acc val 0.877 (48s)
+  [ori=5 seed=43] ep  20 perda 0.0003 acc val 0.877 (95s)
+  [ori=5 seed=43] ep  30 perda 0.0001 acc val 0.874 (161s)
+  [ori=5 seed=43] melhor epoca 2 (acc val 0.902) -> acc TESTE 0.6294 | F1 macro 0.6262
+
+ori=5 seed=44: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=44] modelo sf_mlp: 9144198 parametros
+  [ori=5 seed=44] ep   1 perda 1.2016 acc val 0.824 (5s)
+  [ori=5 seed=44] ep  10 perda 0.0015 acc val 0.880 (48s)
+  [ori=5 seed=44] ep  20 perda 0.0003 acc val 0.868 (99s)
+  [ori=5 seed=44] ep  30 perda 0.0001 acc val 0.868 (190s)
+  [ori=5 seed=44] melhor epoca 6 (acc val 0.882) -> acc TESTE 0.6361 | F1 macro 0.6334
+
+================ RESUMO ================
+  fold 1         : acc 0.6276 +- 0.0044 (3 seed(s))
+  fold 2         : acc 0.8522 +- 0.0113 (3 seed(s))
+  fold 3         : acc 0.7982 +- 0.0137 (3 seed(s))
+  fold 4         : acc 0.7456 +- 0.0034 (3 seed(s))
+  fold 5         : acc 0.6299 +- 0.0048 (3 seed(s))
+  GERAL: acc 0.7307 +- 0.0902 | F1 macro 0.7289 +- 0.0907 (15 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[ 977   43  110   82  190   92]
+ [  29 1196    3   20   91  158]
+ [ 108    8 1266   55   32   28]
+ [ 116   49  101 1027   87  120]
+ [ 158   92   37   34 1068  108]
+ [  85  178   40   82   83 1032]]
+Figura: resultados/figuras/cm_ori_sf_mlp_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario user | modelo sf_lenet | modo widar | norm padr | seeds [42, 43, 44] | 4 fold(s) | 100 epocas | lote 64
+
+user=user3 seed=42: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=42] modelo sf_lenet: 296774 parametros
+  [user=user3 seed=42] ep   1 perda 1.4804 acc val 0.606 (2s)
+  [user=user3 seed=42] ep  10 perda 0.0480 acc val 0.812 (17s)
+  [user=user3 seed=42] ep  20 perda 0.0005 acc val 0.812 (31s)
+  [user=user3 seed=42] ep  30 perda 0.0002 acc val 0.806 (45s)
+  [user=user3 seed=42] ep  40 perda 0.0001 acc val 0.806 (55s)
+  [user=user3 seed=42] ep  50 perda 0.0001 acc val 0.800 (66s)
+  [user=user3 seed=42] ep  60 perda 0.0001 acc val 0.806 (77s)
+  [user=user3 seed=42] ep  70 perda 0.0000 acc val 0.797 (87s)
+  [user=user3 seed=42] ep  80 perda 0.0000 acc val 0.800 (98s)
+  [user=user3 seed=42] ep  90 perda 0.0000 acc val 0.797 (110s)
+  [user=user3 seed=42] ep 100 perda 0.0000 acc val 0.797 (125s)
+  [user=user3 seed=42] melhor epoca 10 (acc val 0.812) -> acc TESTE 0.7853 | F1 macro 0.7830
+
+user=user3 seed=43: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=43] modelo sf_lenet: 296774 parametros
+  [user=user3 seed=43] ep   1 perda 1.4881 acc val 0.579 (1s)
+  [user=user3 seed=43] ep  10 perda 0.0681 acc val 0.797 (12s)
+  [user=user3 seed=43] ep  20 perda 0.0005 acc val 0.812 (25s)
+  [user=user3 seed=43] ep  30 perda 0.0001 acc val 0.815 (38s)
+  [user=user3 seed=43] ep  40 perda 0.0001 acc val 0.812 (49s)
+  [user=user3 seed=43] ep  50 perda 0.0001 acc val 0.815 (63s)
+  [user=user3 seed=43] ep  60 perda 0.0000 acc val 0.815 (78s)
+  [user=user3 seed=43] ep  70 perda 0.0000 acc val 0.815 (93s)
+  [user=user3 seed=43] ep  80 perda 0.0000 acc val 0.815 (105s)
+  [user=user3 seed=43] ep  90 perda 0.0000 acc val 0.818 (120s)
+  [user=user3 seed=43] ep 100 perda 0.0000 acc val 0.815 (130s)
+  [user=user3 seed=43] melhor epoca 12 (acc val 0.827) -> acc TESTE 0.7973 | F1 macro 0.7944
+
+user=user3 seed=44: 1910 treino / 335 val / 750 teste
+  [user=user3 seed=44] modelo sf_lenet: 296774 parametros
+  [user=user3 seed=44] ep   1 perda 1.6334 acc val 0.412 (1s)
+  [user=user3 seed=44] ep  10 perda 0.0542 acc val 0.794 (10s)
+  [user=user3 seed=44] ep  20 perda 0.0004 acc val 0.803 (24s)
+  [user=user3 seed=44] ep  30 perda 0.0002 acc val 0.803 (44s)
+  [user=user3 seed=44] ep  40 perda 0.0001 acc val 0.806 (56s)
+  [user=user3 seed=44] ep  50 perda 0.0001 acc val 0.809 (73s)
+  [user=user3 seed=44] ep  60 perda 0.0000 acc val 0.809 (87s)
+  [user=user3 seed=44] ep  70 perda 0.0000 acc val 0.809 (97s)
+  [user=user3 seed=44] ep  80 perda 0.0000 acc val 0.809 (107s)
+  [user=user3 seed=44] ep  90 perda 0.0000 acc val 0.812 (117s)
+  [user=user3 seed=44] ep 100 perda 0.0000 acc val 0.812 (127s)
+  [user=user3 seed=44] melhor epoca 11 (acc val 0.821) -> acc TESTE 0.7960 | F1 macro 0.7960
+
+user=user7 seed=42: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=42] modelo sf_lenet: 296774 parametros
+  [user=user7 seed=42] ep   1 perda 1.4998 acc val 0.588 (1s)
+  [user=user7 seed=42] ep  10 perda 0.0700 acc val 0.797 (11s)
+  [user=user7 seed=42] ep  20 perda 0.0006 acc val 0.833 (21s)
+  [user=user7 seed=42] ep  30 perda 0.0002 acc val 0.842 (31s)
+  [user=user7 seed=42] ep  40 perda 0.0001 acc val 0.839 (47s)
+  [user=user7 seed=42] ep  50 perda 0.0001 acc val 0.839 (64s)
+  [user=user7 seed=42] ep  60 perda 0.0001 acc val 0.845 (83s)
+  [user=user7 seed=42] ep  70 perda 0.0000 acc val 0.848 (94s)
+  [user=user7 seed=42] ep  80 perda 0.0000 acc val 0.842 (104s)
+  [user=user7 seed=42] ep  90 perda 0.0000 acc val 0.845 (115s)
+  [user=user7 seed=42] ep 100 perda 0.0000 acc val 0.842 (125s)
+  [user=user7 seed=42] melhor epoca 70 (acc val 0.848) -> acc TESTE 0.7356 | F1 macro 0.7365
+
+user=user7 seed=43: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=43] modelo sf_lenet: 296774 parametros
+  [user=user7 seed=43] ep   1 perda 1.4773 acc val 0.636 (1s)
+  [user=user7 seed=43] ep  10 perda 0.0480 acc val 0.860 (10s)
+  [user=user7 seed=43] ep  20 perda 0.0005 acc val 0.863 (21s)
+  [user=user7 seed=43] ep  30 perda 0.0001 acc val 0.875 (31s)
+  [user=user7 seed=43] ep  40 perda 0.0001 acc val 0.869 (41s)
+  [user=user7 seed=43] ep  50 perda 0.0001 acc val 0.875 (51s)
+  [user=user7 seed=43] ep  60 perda 0.0000 acc val 0.881 (65s)
+  [user=user7 seed=43] ep  70 perda 0.0000 acc val 0.884 (85s)
+  [user=user7 seed=43] ep  80 perda 0.0000 acc val 0.884 (107s)
+  [user=user7 seed=43] ep  90 perda 0.0000 acc val 0.884 (119s)
+  [user=user7 seed=43] ep 100 perda 0.0000 acc val 0.887 (133s)
+  [user=user7 seed=43] melhor epoca 94 (acc val 0.887) -> acc TESTE 0.7397 | F1 macro 0.7401
+
+user=user7 seed=44: 1911 treino / 335 val / 749 teste
+  [user=user7 seed=44] modelo sf_lenet: 296774 parametros
+  [user=user7 seed=44] ep   1 perda 1.4568 acc val 0.546 (2s)
+  [user=user7 seed=44] ep  10 perda 0.0463 acc val 0.824 (17s)
+  [user=user7 seed=44] ep  20 perda 0.0004 acc val 0.845 (43s)
+  [user=user7 seed=44] ep  30 perda 0.0002 acc val 0.845 (63s)
+  [user=user7 seed=44] ep  40 perda 0.0001 acc val 0.842 (82s)
+  [user=user7 seed=44] ep  50 perda 0.0001 acc val 0.842 (95s)
+  [user=user7 seed=44] ep  60 perda 0.0000 acc val 0.842 (105s)
+  [user=user7 seed=44] ep  70 perda 0.0000 acc val 0.842 (115s)
+  [user=user7 seed=44] ep  80 perda 0.0000 acc val 0.842 (126s)
+  [user=user7 seed=44] ep  90 perda 0.0000 acc val 0.842 (136s)
+  [user=user7 seed=44] ep 100 perda 0.0000 acc val 0.842 (147s)
+  [user=user7 seed=44] melhor epoca 16 (acc val 0.857) -> acc TESTE 0.7303 | F1 macro 0.7288
+
+user=user8 seed=42: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=42] modelo sf_lenet: 296774 parametros
+  [user=user8 seed=42] ep   1 perda 1.4393 acc val 0.521 (1s)
+  [user=user8 seed=42] ep  10 perda 0.0843 acc val 0.792 (10s)
+  [user=user8 seed=42] ep  20 perda 0.0006 acc val 0.810 (20s)
+  [user=user8 seed=42] ep  30 perda 0.0002 acc val 0.810 (31s)
+  [user=user8 seed=42] ep  40 perda 0.0001 acc val 0.807 (45s)
+  [user=user8 seed=42] ep  50 perda 0.0001 acc val 0.807 (55s)
+  [user=user8 seed=42] ep  60 perda 0.0001 acc val 0.812 (65s)
+  [user=user8 seed=42] ep  70 perda 0.0000 acc val 0.810 (75s)
+  [user=user8 seed=42] ep  80 perda 0.0000 acc val 0.812 (86s)
+  [user=user8 seed=42] ep  90 perda 0.0000 acc val 0.810 (100s)
+  [user=user8 seed=42] ep 100 perda 0.0000 acc val 0.807 (115s)
+  [user=user8 seed=42] melhor epoca 21 (acc val 0.818) -> acc TESTE 0.7296 | F1 macro 0.7290
+
+user=user8 seed=43: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=43] modelo sf_lenet: 296774 parametros
+  [user=user8 seed=43] ep   1 perda 1.4695 acc val 0.717 (1s)
+  [user=user8 seed=43] ep  10 perda 0.0285 acc val 0.884 (11s)
+  [user=user8 seed=43] ep  20 perda 0.0004 acc val 0.890 (20s)
+  [user=user8 seed=43] ep  30 perda 0.0002 acc val 0.890 (31s)
+  [user=user8 seed=43] ep  40 perda 0.0001 acc val 0.890 (42s)
+  [user=user8 seed=43] ep  50 perda 0.0001 acc val 0.890 (52s)
+  [user=user8 seed=43] ep  60 perda 0.0000 acc val 0.890 (62s)
+  [user=user8 seed=43] ep  70 perda 0.0000 acc val 0.890 (73s)
+  [user=user8 seed=43] ep  80 perda 0.0000 acc val 0.893 (83s)
+  [user=user8 seed=43] ep  90 perda 0.0000 acc val 0.893 (95s)
+  [user=user8 seed=43] ep 100 perda 0.0000 acc val 0.890 (105s)
+  [user=user8 seed=43] melhor epoca 55 (acc val 0.893) -> acc TESTE 0.7256 | F1 macro 0.7236
+
+user=user8 seed=44: 1912 treino / 336 val / 747 teste
+  [user=user8 seed=44] modelo sf_lenet: 296774 parametros
+  [user=user8 seed=44] ep   1 perda 1.5868 acc val 0.515 (1s)
+  [user=user8 seed=44] ep  10 perda 0.0405 acc val 0.810 (15s)
+  [user=user8 seed=44] ep  20 perda 0.0022 acc val 0.827 (38s)
+  [user=user8 seed=44] ep  30 perda 0.0001 acc val 0.833 (49s)
+  [user=user8 seed=44] ep  40 perda 0.0001 acc val 0.824 (60s)
+  [user=user8 seed=44] ep  50 perda 0.0000 acc val 0.821 (76s)
+  [user=user8 seed=44] ep  60 perda 0.0000 acc val 0.821 (87s)
+  [user=user8 seed=44] ep  70 perda 0.0000 acc val 0.824 (100s)
+  [user=user8 seed=44] ep  80 perda 0.0000 acc val 0.827 (111s)
+  [user=user8 seed=44] ep  90 perda 0.0000 acc val 0.827 (121s)
+  [user=user8 seed=44] ep 100 perda 0.0000 acc val 0.824 (132s)
+  [user=user8 seed=44] melhor epoca 15 (acc val 0.842) -> acc TESTE 0.7336 | F1 macro 0.7341
+
+user=user9 seed=42: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=42] modelo sf_lenet: 296774 parametros
+  [user=user9 seed=42] ep   1 perda 1.4190 acc val 0.679 (1s)
+  [user=user9 seed=42] ep  10 perda 0.0796 acc val 0.827 (10s)
+  [user=user9 seed=42] ep  20 perda 0.0004 acc val 0.842 (20s)
+  [user=user9 seed=42] ep  30 perda 0.0001 acc val 0.842 (31s)
+  [user=user9 seed=42] ep  40 perda 0.0001 acc val 0.845 (42s)
+  [user=user9 seed=42] ep  50 perda 0.0001 acc val 0.845 (53s)
+  [user=user9 seed=42] ep  60 perda 0.0000 acc val 0.845 (63s)
+  [user=user9 seed=42] ep  70 perda 0.0000 acc val 0.845 (74s)
+  [user=user9 seed=42] ep  80 perda 0.0000 acc val 0.845 (84s)
+  [user=user9 seed=42] ep  90 perda 0.0000 acc val 0.845 (95s)
+  [user=user9 seed=42] ep 100 perda 0.0000 acc val 0.845 (106s)
+  [user=user9 seed=42] melhor epoca 17 (acc val 0.848) -> acc TESTE 0.7356 | F1 macro 0.7320
+
+user=user9 seed=43: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=43] modelo sf_lenet: 296774 parametros
+  [user=user9 seed=43] ep   1 perda 1.4729 acc val 0.598 (1s)
+  [user=user9 seed=43] ep  10 perda 0.0996 acc val 0.854 (10s)
+  [user=user9 seed=43] ep  20 perda 0.0005 acc val 0.872 (21s)
+  [user=user9 seed=43] ep  30 perda 0.0002 acc val 0.875 (32s)
+  [user=user9 seed=43] ep  40 perda 0.0001 acc val 0.875 (42s)
+  [user=user9 seed=43] ep  50 perda 0.0001 acc val 0.875 (54s)
+  [user=user9 seed=43] ep  60 perda 0.0001 acc val 0.875 (64s)
+  [user=user9 seed=43] ep  70 perda 0.0000 acc val 0.875 (74s)
+  [user=user9 seed=43] ep  80 perda 0.0000 acc val 0.875 (85s)
+  [user=user9 seed=43] ep  90 perda 0.0000 acc val 0.875 (96s)
+  [user=user9 seed=43] ep 100 perda 0.0000 acc val 0.875 (107s)
+  [user=user9 seed=43] melhor epoca 12 (acc val 0.875) -> acc TESTE 0.7744 | F1 macro 0.7731
+
+user=user9 seed=44: 1910 treino / 336 val / 749 teste
+  [user=user9 seed=44] modelo sf_lenet: 296774 parametros
+  [user=user9 seed=44] ep   1 perda 1.5405 acc val 0.613 (1s)
+  [user=user9 seed=44] ep  10 perda 0.0402 acc val 0.830 (12s)
+  [user=user9 seed=44] ep  20 perda 0.0006 acc val 0.830 (22s)
+  [user=user9 seed=44] ep  30 perda 0.0002 acc val 0.824 (33s)
+  [user=user9 seed=44] ep  40 perda 0.0001 acc val 0.830 (43s)
+  [user=user9 seed=44] ep  50 perda 0.0001 acc val 0.821 (54s)
+  [user=user9 seed=44] ep  60 perda 0.0001 acc val 0.810 (64s)
+  [user=user9 seed=44] ep  70 perda 0.0000 acc val 0.812 (75s)
+  [user=user9 seed=44] ep  80 perda 0.0000 acc val 0.812 (86s)
+  [user=user9 seed=44] ep  90 perda 0.0000 acc val 0.812 (97s)
+  [user=user9 seed=44] ep 100 perda 0.0000 acc val 0.812 (108s)
+  [user=user9 seed=44] melhor epoca 12 (acc val 0.836) -> acc TESTE 0.7423 | F1 macro 0.7393
+
+================ RESUMO ================
+  fold user3     : acc 0.7929 +- 0.0054 (3 seed(s))
+  fold user7     : acc 0.7352 +- 0.0038 (3 seed(s))
+  fold user8     : acc 0.7296 +- 0.0033 (3 seed(s))
+  fold user9     : acc 0.7508 +- 0.0169 (3 seed(s))
+  GERAL: acc 0.7521 +- 0.0264 | F1 macro 0.7508 +- 0.0262 (12 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[1032   14   98  107  149   94]
+ [  16 1252    4   25  108   92]
+ [ 117   13 1217   95   34   21]
+ [  95   27   84 1122   63  109]
+ [ 138  117   31   79 1033   99]
+ [  92  124   10  109   63 1102]]
+Figura: resultados/figuras/cm_user_sf_lenet_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario pos | modelo sf_lenet | modo widar | norm padr | seeds [42, 43, 44] | 5 fold(s) | 100 epocas | lote 64
+
+pos=1 seed=42: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=42] modelo sf_lenet: 296774 parametros
+  [pos=1 seed=42] ep   1 perda 1.4004 acc val 0.602 (1s)
+  [pos=1 seed=42] ep  10 perda 0.0834 acc val 0.826 (12s)
+  [pos=1 seed=42] ep  20 perda 0.0007 acc val 0.846 (23s)
+  [pos=1 seed=42] ep  30 perda 0.0003 acc val 0.838 (34s)
+  [pos=1 seed=42] ep  40 perda 0.0002 acc val 0.835 (46s)
+  [pos=1 seed=42] ep  50 perda 0.0001 acc val 0.835 (57s)
+  [pos=1 seed=42] ep  60 perda 0.0001 acc val 0.838 (69s)
+  [pos=1 seed=42] ep  70 perda 0.0000 acc val 0.838 (80s)
+  [pos=1 seed=42] ep  80 perda 0.0000 acc val 0.838 (92s)
+  [pos=1 seed=42] ep  90 perda 0.0000 acc val 0.840 (103s)
+  [pos=1 seed=42] ep 100 perda 0.0000 acc val 0.840 (114s)
+  [pos=1 seed=42] melhor epoca 16 (acc val 0.849) -> acc TESTE 0.7609 | F1 macro 0.7624
+
+pos=1 seed=43: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=43] modelo sf_lenet: 296774 parametros
+  [pos=1 seed=43] ep   1 perda 1.5248 acc val 0.580 (1s)
+  [pos=1 seed=43] ep  10 perda 0.0536 acc val 0.824 (14s)
+  [pos=1 seed=43] ep  20 perda 0.0103 acc val 0.812 (25s)
+  [pos=1 seed=43] ep  30 perda 0.0001 acc val 0.838 (37s)
+  [pos=1 seed=43] ep  40 perda 0.0001 acc val 0.843 (48s)
+  [pos=1 seed=43] ep  50 perda 0.0000 acc val 0.843 (59s)
+  [pos=1 seed=43] ep  60 perda 0.0000 acc val 0.843 (70s)
+  [pos=1 seed=43] ep  70 perda 0.0000 acc val 0.843 (81s)
+  [pos=1 seed=43] ep  80 perda 0.0000 acc val 0.843 (93s)
+  [pos=1 seed=43] ep  90 perda 0.0000 acc val 0.843 (104s)
+  [pos=1 seed=43] ep 100 perda 0.0000 acc val 0.843 (115s)
+  [pos=1 seed=43] melhor epoca 21 (acc val 0.846) -> acc TESTE 0.7943 | F1 macro 0.7959
+
+pos=1 seed=44: 2040 treino / 357 val / 598 teste
+  [pos=1 seed=44] modelo sf_lenet: 296774 parametros
+  [pos=1 seed=44] ep   1 perda 1.4469 acc val 0.566 (1s)
+  [pos=1 seed=44] ep  10 perda 0.0525 acc val 0.810 (11s)
+  [pos=1 seed=44] ep  20 perda 0.0006 acc val 0.829 (22s)
+  [pos=1 seed=44] ep  30 perda 0.0002 acc val 0.826 (33s)
+  [pos=1 seed=44] ep  40 perda 0.0001 acc val 0.826 (45s)
+  [pos=1 seed=44] ep  50 perda 0.0001 acc val 0.826 (56s)
+  [pos=1 seed=44] ep  60 perda 0.0001 acc val 0.826 (68s)
+  [pos=1 seed=44] ep  70 perda 0.0000 acc val 0.826 (79s)
+  [pos=1 seed=44] ep  80 perda 0.0000 acc val 0.826 (91s)
+  [pos=1 seed=44] ep  90 perda 0.0000 acc val 0.826 (103s)
+  [pos=1 seed=44] ep 100 perda 0.0000 acc val 0.826 (115s)
+  [pos=1 seed=44] melhor epoca 14 (acc val 0.838) -> acc TESTE 0.7893 | F1 macro 0.7889
+
+pos=2 seed=42: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=42] modelo sf_lenet: 296774 parametros
+  [pos=2 seed=42] ep   1 perda 1.4889 acc val 0.501 (1s)
+  [pos=2 seed=42] ep  10 perda 0.0485 acc val 0.843 (11s)
+  [pos=2 seed=42] ep  20 perda 0.0004 acc val 0.852 (24s)
+  [pos=2 seed=42] ep  30 perda 0.0002 acc val 0.857 (40s)
+  [pos=2 seed=42] ep  40 perda 0.0001 acc val 0.860 (54s)
+  [pos=2 seed=42] ep  50 perda 0.0001 acc val 0.863 (69s)
+  [pos=2 seed=42] ep  60 perda 0.0000 acc val 0.863 (83s)
+  [pos=2 seed=42] ep  70 perda 0.0000 acc val 0.860 (97s)
+  [pos=2 seed=42] ep  80 perda 0.0000 acc val 0.860 (113s)
+  [pos=2 seed=42] ep  90 perda 0.0000 acc val 0.860 (127s)
+  [pos=2 seed=42] ep 100 perda 0.0000 acc val 0.857 (143s)
+  [pos=2 seed=42] melhor epoca 13 (acc val 0.871) -> acc TESTE 0.7730 | F1 macro 0.7748
+
+pos=2 seed=43: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=43] modelo sf_lenet: 296774 parametros
+  [pos=2 seed=43] ep   1 perda 1.4270 acc val 0.633 (1s)
+  [pos=2 seed=43] ep  10 perda 0.0596 acc val 0.866 (11s)
+  [pos=2 seed=43] ep  20 perda 0.0004 acc val 0.880 (24s)
+  [pos=2 seed=43] ep  30 perda 0.0002 acc val 0.880 (36s)
+  [pos=2 seed=43] ep  40 perda 0.0001 acc val 0.880 (48s)
+  [pos=2 seed=43] ep  50 perda 0.0001 acc val 0.880 (60s)
+  [pos=2 seed=43] ep  60 perda 0.0000 acc val 0.880 (73s)
+  [pos=2 seed=43] ep  70 perda 0.0000 acc val 0.880 (84s)
+  [pos=2 seed=43] ep  80 perda 0.0000 acc val 0.880 (97s)
+  [pos=2 seed=43] ep  90 perda 0.0000 acc val 0.880 (109s)
+  [pos=2 seed=43] ep 100 perda 0.0000 acc val 0.880 (121s)
+  [pos=2 seed=43] melhor epoca 13 (acc val 0.894) -> acc TESTE 0.7462 | F1 macro 0.7481
+
+pos=2 seed=44: 2039 treino / 357 val / 599 teste
+  [pos=2 seed=44] modelo sf_lenet: 296774 parametros
+  [pos=2 seed=44] ep   1 perda 1.4600 acc val 0.608 (1s)
+  [pos=2 seed=44] ep  10 perda 0.0695 acc val 0.824 (13s)
+  [pos=2 seed=44] ep  20 perda 0.0005 acc val 0.849 (25s)
+  [pos=2 seed=44] ep  30 perda 0.0002 acc val 0.849 (37s)
+  [pos=2 seed=44] ep  40 perda 0.0001 acc val 0.849 (53s)
+  [pos=2 seed=44] ep  50 perda 0.0001 acc val 0.849 (83s)
+  [pos=2 seed=44] ep  60 perda 0.0001 acc val 0.849 (98s)
+  [pos=2 seed=44] ep  70 perda 0.0000 acc val 0.849 (109s)
+  [pos=2 seed=44] ep  80 perda 0.0000 acc val 0.849 (123s)
+  [pos=2 seed=44] ep  90 perda 0.0000 acc val 0.849 (134s)
+  [pos=2 seed=44] ep 100 perda 0.0000 acc val 0.849 (146s)
+  [pos=2 seed=44] melhor epoca 21 (acc val 0.860) -> acc TESTE 0.7913 | F1 macro 0.7926
+
+pos=3 seed=42: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=42] modelo sf_lenet: 296774 parametros
+  [pos=3 seed=42] ep   1 perda 1.4760 acc val 0.559 (1s)
+  [pos=3 seed=42] ep  10 perda 0.0604 acc val 0.813 (11s)
+  [pos=3 seed=42] ep  20 perda 0.0004 acc val 0.852 (21s)
+  [pos=3 seed=42] ep  30 perda 0.0001 acc val 0.852 (32s)
+  [pos=3 seed=42] ep  40 perda 0.0001 acc val 0.849 (43s)
+  [pos=3 seed=42] ep  50 perda 0.0000 acc val 0.844 (62s)
+  [pos=3 seed=42] ep  60 perda 0.0000 acc val 0.841 (73s)
+  [pos=3 seed=42] ep  70 perda 0.0000 acc val 0.838 (84s)
+  [pos=3 seed=42] ep  80 perda 0.0000 acc val 0.844 (95s)
+  [pos=3 seed=42] ep  90 perda 0.0000 acc val 0.844 (106s)
+  [pos=3 seed=42] ep 100 perda 0.0000 acc val 0.844 (118s)
+  [pos=3 seed=42] melhor epoca 24 (acc val 0.858) -> acc TESTE 0.8144 | F1 macro 0.8153
+
+pos=3 seed=43: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=43] modelo sf_lenet: 296774 parametros
+  [pos=3 seed=43] ep   1 perda 1.4307 acc val 0.598 (1s)
+  [pos=3 seed=43] ep  10 perda 0.0757 acc val 0.830 (15s)
+  [pos=3 seed=43] ep  20 perda 0.0005 acc val 0.841 (25s)
+  [pos=3 seed=43] ep  30 perda 0.0002 acc val 0.835 (36s)
+  [pos=3 seed=43] ep  40 perda 0.0001 acc val 0.838 (47s)
+  [pos=3 seed=43] ep  50 perda 0.0001 acc val 0.835 (67s)
+  [pos=3 seed=43] ep  60 perda 0.0001 acc val 0.838 (87s)
+  [pos=3 seed=43] ep  70 perda 0.0000 acc val 0.838 (102s)
+  [pos=3 seed=43] ep  80 perda 0.0000 acc val 0.838 (113s)
+  [pos=3 seed=43] ep  90 perda 0.0000 acc val 0.844 (124s)
+  [pos=3 seed=43] ep 100 perda 0.0000 acc val 0.844 (135s)
+  [pos=3 seed=43] melhor epoca 14 (acc val 0.849) -> acc TESTE 0.8110 | F1 macro 0.8122
+
+pos=3 seed=44: 2039 treino / 358 val / 598 teste
+  [pos=3 seed=44] modelo sf_lenet: 296774 parametros
+  [pos=3 seed=44] ep   1 perda 1.4664 acc val 0.637 (1s)
+  [pos=3 seed=44] ep  10 perda 0.0953 acc val 0.813 (17s)
+  [pos=3 seed=44] ep  20 perda 0.0004 acc val 0.827 (47s)
+  [pos=3 seed=44] ep  30 perda 0.0002 acc val 0.824 (73s)
+  [pos=3 seed=44] ep  40 perda 0.0001 acc val 0.824 (95s)
+  [pos=3 seed=44] ep  50 perda 0.0001 acc val 0.824 (107s)
+  [pos=3 seed=44] ep  60 perda 0.0000 acc val 0.824 (118s)
+  [pos=3 seed=44] ep  70 perda 0.0000 acc val 0.824 (138s)
+  [pos=3 seed=44] ep  80 perda 0.0000 acc val 0.821 (150s)
+  [pos=3 seed=44] ep  90 perda 0.0000 acc val 0.821 (166s)
+  [pos=3 seed=44] ep 100 perda 0.0000 acc val 0.821 (177s)
+  [pos=3 seed=44] melhor epoca 9 (acc val 0.835) -> acc TESTE 0.8144 | F1 macro 0.8149
+
+pos=4 seed=42: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=42] modelo sf_lenet: 296774 parametros
+  [pos=4 seed=42] ep   1 perda 1.4945 acc val 0.522 (1s)
+  [pos=4 seed=42] ep  10 perda 0.0487 acc val 0.809 (11s)
+  [pos=4 seed=42] ep  20 perda 0.0010 acc val 0.848 (21s)
+  [pos=4 seed=42] ep  30 perda 0.0001 acc val 0.848 (32s)
+  [pos=4 seed=42] ep  40 perda 0.0001 acc val 0.846 (44s)
+  [pos=4 seed=42] ep  50 perda 0.0000 acc val 0.846 (54s)
+  [pos=4 seed=42] ep  60 perda 0.0000 acc val 0.846 (66s)
+  [pos=4 seed=42] ep  70 perda 0.0000 acc val 0.848 (77s)
+  [pos=4 seed=42] ep  80 perda 0.0000 acc val 0.846 (88s)
+  [pos=4 seed=42] ep  90 perda 0.0000 acc val 0.848 (99s)
+  [pos=4 seed=42] ep 100 perda 0.0000 acc val 0.848 (111s)
+  [pos=4 seed=42] melhor epoca 81 (acc val 0.851) -> acc TESTE 0.8283 | F1 macro 0.8273
+
+pos=4 seed=43: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=43] modelo sf_lenet: 296774 parametros
+  [pos=4 seed=43] ep   1 perda 1.4814 acc val 0.621 (1s)
+  [pos=4 seed=43] ep  10 perda 0.1095 acc val 0.823 (11s)
+  [pos=4 seed=43] ep  20 perda 0.0006 acc val 0.823 (22s)
+  [pos=4 seed=43] ep  30 perda 0.0003 acc val 0.823 (35s)
+  [pos=4 seed=43] ep  40 perda 0.0001 acc val 0.826 (47s)
+  [pos=4 seed=43] ep  50 perda 0.0001 acc val 0.823 (58s)
+  [pos=4 seed=43] ep  60 perda 0.0001 acc val 0.829 (68s)
+  [pos=4 seed=43] ep  70 perda 0.0000 acc val 0.829 (79s)
+  [pos=4 seed=43] ep  80 perda 0.0000 acc val 0.826 (90s)
+  [pos=4 seed=43] ep  90 perda 0.0000 acc val 0.826 (101s)
+  [pos=4 seed=43] ep 100 perda 0.0000 acc val 0.829 (113s)
+  [pos=4 seed=43] melhor epoca 9 (acc val 0.840) -> acc TESTE 0.8050 | F1 macro 0.8030
+
+pos=4 seed=44: 2039 treino / 356 val / 600 teste
+  [pos=4 seed=44] modelo sf_lenet: 296774 parametros
+  [pos=4 seed=44] ep   1 perda 1.4529 acc val 0.643 (1s)
+  [pos=4 seed=44] ep  10 perda 0.0378 acc val 0.829 (11s)
+  [pos=4 seed=44] ep  20 perda 0.0007 acc val 0.851 (21s)
+  [pos=4 seed=44] ep  30 perda 0.0001 acc val 0.843 (33s)
+  [pos=4 seed=44] ep  40 perda 0.0001 acc val 0.843 (47s)
+  [pos=4 seed=44] ep  50 perda 0.0000 acc val 0.843 (58s)
+  [pos=4 seed=44] ep  60 perda 0.0000 acc val 0.843 (69s)
+  [pos=4 seed=44] ep  70 perda 0.0000 acc val 0.846 (80s)
+  [pos=4 seed=44] ep  80 perda 0.0000 acc val 0.843 (91s)
+  [pos=4 seed=44] ep  90 perda 0.0000 acc val 0.843 (102s)
+  [pos=4 seed=44] ep 100 perda 0.0000 acc val 0.843 (112s)
+  [pos=4 seed=44] melhor epoca 9 (acc val 0.851) -> acc TESTE 0.8150 | F1 macro 0.8154
+
+pos=5 seed=42: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=42] modelo sf_lenet: 296774 parametros
+  [pos=5 seed=42] ep   1 perda 1.5094 acc val 0.508 (1s)
+  [pos=5 seed=42] ep  10 perda 0.0466 acc val 0.817 (12s)
+  [pos=5 seed=42] ep  20 perda 0.0006 acc val 0.831 (24s)
+  [pos=5 seed=42] ep  30 perda 0.0002 acc val 0.834 (35s)
+  [pos=5 seed=42] ep  40 perda 0.0001 acc val 0.829 (45s)
+  [pos=5 seed=42] ep  50 perda 0.0001 acc val 0.831 (57s)
+  [pos=5 seed=42] ep  60 perda 0.0001 acc val 0.829 (69s)
+  [pos=5 seed=42] ep  70 perda 0.0000 acc val 0.831 (80s)
+  [pos=5 seed=42] ep  80 perda 0.0000 acc val 0.831 (90s)
+  [pos=5 seed=42] ep  90 perda 0.0000 acc val 0.834 (101s)
+  [pos=5 seed=42] ep 100 perda 0.0000 acc val 0.834 (114s)
+  [pos=5 seed=42] melhor epoca 14 (acc val 0.843) -> acc TESTE 0.8800 | F1 macro 0.8802
+
+pos=5 seed=43: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=43] modelo sf_lenet: 296774 parametros
+  [pos=5 seed=43] ep   1 perda 1.4729 acc val 0.596 (1s)
+  [pos=5 seed=43] ep  10 perda 0.1062 acc val 0.806 (11s)
+  [pos=5 seed=43] ep  20 perda 0.0004 acc val 0.846 (23s)
+  [pos=5 seed=43] ep  30 perda 0.0002 acc val 0.829 (35s)
+  [pos=5 seed=43] ep  40 perda 0.0001 acc val 0.831 (46s)
+  [pos=5 seed=43] ep  50 perda 0.0001 acc val 0.834 (56s)
+  [pos=5 seed=43] ep  60 perda 0.0000 acc val 0.831 (67s)
+  [pos=5 seed=43] ep  70 perda 0.0000 acc val 0.837 (78s)
+  [pos=5 seed=43] ep  80 perda 0.0000 acc val 0.837 (89s)
+  [pos=5 seed=43] ep  90 perda 0.0000 acc val 0.837 (101s)
+  [pos=5 seed=43] ep 100 perda 0.0000 acc val 0.840 (111s)
+  [pos=5 seed=43] melhor epoca 14 (acc val 0.854) -> acc TESTE 0.8700 | F1 macro 0.8696
+
+pos=5 seed=44: 2039 treino / 356 val / 600 teste
+  [pos=5 seed=44] modelo sf_lenet: 296774 parametros
+  [pos=5 seed=44] ep   1 perda 1.4979 acc val 0.596 (1s)
+  [pos=5 seed=44] ep  10 perda 0.0484 acc val 0.801 (11s)
+  [pos=5 seed=44] ep  20 perda 0.0006 acc val 0.820 (22s)
+  [pos=5 seed=44] ep  30 perda 0.0001 acc val 0.826 (33s)
+  [pos=5 seed=44] ep  40 perda 0.0001 acc val 0.826 (43s)
+  [pos=5 seed=44] ep  50 perda 0.0000 acc val 0.826 (54s)
+  [pos=5 seed=44] ep  60 perda 0.0000 acc val 0.829 (65s)
+  [pos=5 seed=44] ep  70 perda 0.0000 acc val 0.829 (76s)
+  [pos=5 seed=44] ep  80 perda 0.0000 acc val 0.826 (87s)
+  [pos=5 seed=44] ep  90 perda 0.0000 acc val 0.829 (98s)
+  [pos=5 seed=44] ep 100 perda 0.0000 acc val 0.826 (109s)
+  [pos=5 seed=44] melhor epoca 82 (acc val 0.831) -> acc TESTE 0.8917 | F1 macro 0.8914
+
+================ RESUMO ================
+  fold 1         : acc 0.7815 +- 0.0147 (3 seed(s))
+  fold 2         : acc 0.7702 +- 0.0185 (3 seed(s))
+  fold 3         : acc 0.8133 +- 0.0016 (3 seed(s))
+  fold 4         : acc 0.8161 +- 0.0096 (3 seed(s))
+  fold 5         : acc 0.8806 +- 0.0089 (3 seed(s))
+  GERAL: acc 0.8123 +- 0.0403 | F1 macro 0.8128 +- 0.0397 (15 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[1100   17   86   99  126   66]
+ [  16 1289   12   19   89   72]
+ [  90    1 1291   72   30   13]
+ [  82   17   60 1231   44   66]
+ [ 100   56   25   48 1210   58]
+ [  85   79   13   86   59 1178]]
+Figura: resultados/figuras/cm_pos_sf_lenet_widar_padr.png
+CSV: resultados/metricas/resultados.csv
+Cenario ori | modelo sf_lenet | modo widar | norm padr | seeds [42, 43, 44] | 5 fold(s) | 100 epocas | lote 64
+
+ori=1 seed=42: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=42] modelo sf_lenet: 296774 parametros
+  [ori=1 seed=42] ep   1 perda 1.5060 acc val 0.588 (1s)
+  [ori=1 seed=42] ep  10 perda 0.0549 acc val 0.804 (10s)
+  [ori=1 seed=42] ep  20 perda 0.0004 acc val 0.852 (21s)
+  [ori=1 seed=42] ep  30 perda 0.0002 acc val 0.852 (32s)
+  [ori=1 seed=42] ep  40 perda 0.0001 acc val 0.852 (43s)
+  [ori=1 seed=42] ep  50 perda 0.0001 acc val 0.854 (54s)
+  [ori=1 seed=42] ep  60 perda 0.0000 acc val 0.854 (66s)
+  [ori=1 seed=42] ep  70 perda 0.0000 acc val 0.857 (77s)
+  [ori=1 seed=42] ep  80 perda 0.0000 acc val 0.863 (88s)
+  [ori=1 seed=42] ep  90 perda 0.0000 acc val 0.863 (98s)
+  [ori=1 seed=42] ep 100 perda 0.0000 acc val 0.863 (109s)
+  [ori=1 seed=42] melhor epoca 93 (acc val 0.866) -> acc TESTE 0.5435 | F1 macro 0.5415
+
+ori=1 seed=43: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=43] modelo sf_lenet: 296774 parametros
+  [ori=1 seed=43] ep   1 perda 1.4528 acc val 0.619 (1s)
+  [ori=1 seed=43] ep  10 perda 0.0467 acc val 0.863 (11s)
+  [ori=1 seed=43] ep  20 perda 0.0036 acc val 0.852 (21s)
+  [ori=1 seed=43] ep  30 perda 0.0001 acc val 0.874 (32s)
+  [ori=1 seed=43] ep  40 perda 0.0000 acc val 0.874 (43s)
+  [ori=1 seed=43] ep  50 perda 0.0000 acc val 0.874 (54s)
+  [ori=1 seed=43] ep  60 perda 0.0000 acc val 0.874 (66s)
+  [ori=1 seed=43] ep  70 perda 0.0000 acc val 0.874 (76s)
+  [ori=1 seed=43] ep  80 perda 0.0000 acc val 0.877 (88s)
+  [ori=1 seed=43] ep  90 perda 0.0000 acc val 0.877 (99s)
+  [ori=1 seed=43] ep 100 perda 0.0000 acc val 0.877 (109s)
+  [ori=1 seed=43] melhor epoca 26 (acc val 0.877) -> acc TESTE 0.5652 | F1 macro 0.5664
+
+ori=1 seed=44: 2040 treino / 357 val / 598 teste
+  [ori=1 seed=44] modelo sf_lenet: 296774 parametros
+  [ori=1 seed=44] ep   1 perda 1.4577 acc val 0.611 (1s)
+  [ori=1 seed=44] ep  10 perda 0.0320 acc val 0.843 (11s)
+  [ori=1 seed=44] ep  20 perda 0.0131 acc val 0.863 (21s)
+  [ori=1 seed=44] ep  30 perda 0.0001 acc val 0.866 (32s)
+  [ori=1 seed=44] ep  40 perda 0.0001 acc val 0.866 (44s)
+  [ori=1 seed=44] ep  50 perda 0.0000 acc val 0.866 (55s)
+  [ori=1 seed=44] ep  60 perda 0.0000 acc val 0.866 (66s)
+  [ori=1 seed=44] ep  70 perda 0.0000 acc val 0.866 (77s)
+  [ori=1 seed=44] ep  80 perda 0.0000 acc val 0.866 (88s)
+  [ori=1 seed=44] ep  90 perda 0.0000 acc val 0.868 (100s)
+  [ori=1 seed=44] ep 100 perda 0.0000 acc val 0.868 (112s)
+  [ori=1 seed=44] melhor epoca 26 (acc val 0.874) -> acc TESTE 0.5385 | F1 macro 0.5365
+
+ori=2 seed=42: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=42] modelo sf_lenet: 296774 parametros
+  [ori=2 seed=42] ep   1 perda 1.4836 acc val 0.469 (1s)
+  [ori=2 seed=42] ep  10 perda 0.0896 acc val 0.817 (11s)
+  [ori=2 seed=42] ep  20 perda 0.0006 acc val 0.840 (21s)
+  [ori=2 seed=42] ep  30 perda 0.0002 acc val 0.840 (32s)
+  [ori=2 seed=42] ep  40 perda 0.0001 acc val 0.843 (43s)
+  [ori=2 seed=42] ep  50 perda 0.0001 acc val 0.837 (54s)
+  [ori=2 seed=42] ep  60 perda 0.0001 acc val 0.837 (65s)
+  [ori=2 seed=42] ep  70 perda 0.0000 acc val 0.837 (76s)
+  [ori=2 seed=42] ep  80 perda 0.0000 acc val 0.837 (87s)
+  [ori=2 seed=42] ep  90 perda 0.0000 acc val 0.837 (98s)
+  [ori=2 seed=42] ep 100 perda 0.0000 acc val 0.837 (109s)
+  [ori=2 seed=42] melhor epoca 19 (acc val 0.846) -> acc TESTE 0.7700 | F1 macro 0.7657
+
+ori=2 seed=43: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=43] modelo sf_lenet: 296774 parametros
+  [ori=2 seed=43] ep   1 perda 1.4744 acc val 0.534 (1s)
+  [ori=2 seed=43] ep  10 perda 0.0632 acc val 0.826 (11s)
+  [ori=2 seed=43] ep  20 perda 0.0008 acc val 0.831 (21s)
+  [ori=2 seed=43] ep  30 perda 0.0001 acc val 0.826 (32s)
+  [ori=2 seed=43] ep  40 perda 0.0001 acc val 0.829 (43s)
+  [ori=2 seed=43] ep  50 perda 0.0001 acc val 0.829 (54s)
+  [ori=2 seed=43] ep  60 perda 0.0000 acc val 0.826 (65s)
+  [ori=2 seed=43] ep  70 perda 0.0000 acc val 0.826 (76s)
+  [ori=2 seed=43] ep  80 perda 0.0000 acc val 0.829 (87s)
+  [ori=2 seed=43] ep  90 perda 0.0000 acc val 0.831 (97s)
+  [ori=2 seed=43] ep 100 perda 0.0000 acc val 0.831 (110s)
+  [ori=2 seed=43] melhor epoca 17 (acc val 0.834) -> acc TESTE 0.8117 | F1 macro 0.8104
+
+ori=2 seed=44: 2039 treino / 356 val / 600 teste
+  [ori=2 seed=44] modelo sf_lenet: 296774 parametros
+  [ori=2 seed=44] ep   1 perda 1.5043 acc val 0.579 (2s)
+  [ori=2 seed=44] ep  10 perda 0.0750 acc val 0.829 (14s)
+  [ori=2 seed=44] ep  20 perda 0.0007 acc val 0.840 (25s)
+  [ori=2 seed=44] ep  30 perda 0.0003 acc val 0.834 (35s)
+  [ori=2 seed=44] ep  40 perda 0.0001 acc val 0.831 (46s)
+  [ori=2 seed=44] ep  50 perda 0.0001 acc val 0.829 (57s)
+  [ori=2 seed=44] ep  60 perda 0.0001 acc val 0.831 (68s)
+  [ori=2 seed=44] ep  70 perda 0.0000 acc val 0.829 (79s)
+  [ori=2 seed=44] ep  80 perda 0.0000 acc val 0.823 (90s)
+  [ori=2 seed=44] ep  90 perda 0.0000 acc val 0.829 (103s)
+  [ori=2 seed=44] ep 100 perda 0.0000 acc val 0.829 (115s)
+  [ori=2 seed=44] melhor epoca 15 (acc val 0.846) -> acc TESTE 0.7750 | F1 macro 0.7705
+
+ori=3 seed=42: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=42] modelo sf_lenet: 296774 parametros
+  [ori=3 seed=42] ep   1 perda 1.4784 acc val 0.497 (1s)
+  [ori=3 seed=42] ep  10 perda 0.0340 acc val 0.846 (11s)
+  [ori=3 seed=42] ep  20 perda 0.0004 acc val 0.846 (21s)
+  [ori=3 seed=42] ep  30 perda 0.0002 acc val 0.846 (32s)
+  [ori=3 seed=42] ep  40 perda 0.0001 acc val 0.846 (43s)
+  [ori=3 seed=42] ep  50 perda 0.0001 acc val 0.846 (54s)
+  [ori=3 seed=42] ep  60 perda 0.0000 acc val 0.846 (64s)
+  [ori=3 seed=42] ep  70 perda 0.0000 acc val 0.846 (76s)
+  [ori=3 seed=42] ep  80 perda 0.0000 acc val 0.844 (87s)
+  [ori=3 seed=42] ep  90 perda 0.0000 acc val 0.844 (97s)
+  [ori=3 seed=42] ep 100 perda 0.0000 acc val 0.846 (108s)
+  [ori=3 seed=42] melhor epoca 11 (acc val 0.849) -> acc TESTE 0.7559 | F1 macro 0.7607
+
+ori=3 seed=43: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=43] modelo sf_lenet: 296774 parametros
+  [ori=3 seed=43] ep   1 perda 1.4138 acc val 0.628 (1s)
+  [ori=3 seed=43] ep  10 perda 0.1366 acc val 0.830 (11s)
+  [ori=3 seed=43] ep  20 perda 0.0005 acc val 0.835 (23s)
+  [ori=3 seed=43] ep  30 perda 0.0002 acc val 0.830 (33s)
+  [ori=3 seed=43] ep  40 perda 0.0001 acc val 0.830 (44s)
+  [ori=3 seed=43] ep  50 perda 0.0001 acc val 0.830 (55s)
+  [ori=3 seed=43] ep  60 perda 0.0000 acc val 0.830 (66s)
+  [ori=3 seed=43] ep  70 perda 0.0000 acc val 0.827 (77s)
+  [ori=3 seed=43] ep  80 perda 0.0000 acc val 0.827 (88s)
+  [ori=3 seed=43] ep  90 perda 0.0000 acc val 0.827 (99s)
+  [ori=3 seed=43] ep 100 perda 0.0000 acc val 0.827 (110s)
+  [ori=3 seed=43] melhor epoca 14 (acc val 0.860) -> acc TESTE 0.7191 | F1 macro 0.7218
+
+ori=3 seed=44: 2039 treino / 358 val / 598 teste
+  [ori=3 seed=44] modelo sf_lenet: 296774 parametros
+  [ori=3 seed=44] ep   1 perda 1.4677 acc val 0.628 (1s)
+  [ori=3 seed=44] ep  10 perda 0.0956 acc val 0.810 (11s)
+  [ori=3 seed=44] ep  20 perda 0.0005 acc val 0.835 (21s)
+  [ori=3 seed=44] ep  30 perda 0.0002 acc val 0.838 (33s)
+  [ori=3 seed=44] ep  40 perda 0.0001 acc val 0.835 (45s)
+  [ori=3 seed=44] ep  50 perda 0.0001 acc val 0.835 (56s)
+  [ori=3 seed=44] ep  60 perda 0.0001 acc val 0.835 (67s)
+  [ori=3 seed=44] ep  70 perda 0.0000 acc val 0.835 (78s)
+  [ori=3 seed=44] ep  80 perda 0.0000 acc val 0.835 (89s)
+  [ori=3 seed=44] ep  90 perda 0.0000 acc val 0.835 (101s)
+  [ori=3 seed=44] ep 100 perda 0.0000 acc val 0.835 (112s)
+  [ori=3 seed=44] melhor epoca 14 (acc val 0.844) -> acc TESTE 0.7592 | F1 macro 0.7601
+
+ori=4 seed=42: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=42] modelo sf_lenet: 296774 parametros
+  [ori=4 seed=42] ep   1 perda 1.4523 acc val 0.601 (1s)
+  [ori=4 seed=42] ep  10 perda 0.0357 acc val 0.826 (11s)
+  [ori=4 seed=42] ep  20 perda 0.0005 acc val 0.837 (21s)
+  [ori=4 seed=42] ep  30 perda 0.0002 acc val 0.834 (32s)
+  [ori=4 seed=42] ep  40 perda 0.0001 acc val 0.840 (43s)
+  [ori=4 seed=42] ep  50 perda 0.0001 acc val 0.834 (55s)
+  [ori=4 seed=42] ep  60 perda 0.0000 acc val 0.834 (65s)
+  [ori=4 seed=42] ep  70 perda 0.0000 acc val 0.831 (76s)
+  [ori=4 seed=42] ep  80 perda 0.0000 acc val 0.831 (87s)
+  [ori=4 seed=42] ep  90 perda 0.0000 acc val 0.834 (97s)
+  [ori=4 seed=42] ep 100 perda 0.0000 acc val 0.834 (109s)
+  [ori=4 seed=42] melhor epoca 15 (acc val 0.857) -> acc TESTE 0.7300 | F1 macro 0.7304
+
+ori=4 seed=43: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=43] modelo sf_lenet: 296774 parametros
+  [ori=4 seed=43] ep   1 perda 1.4396 acc val 0.593 (1s)
+  [ori=4 seed=43] ep  10 perda 0.0719 acc val 0.851 (11s)
+  [ori=4 seed=43] ep  20 perda 0.0005 acc val 0.848 (22s)
+  [ori=4 seed=43] ep  30 perda 0.0002 acc val 0.854 (33s)
+  [ori=4 seed=43] ep  40 perda 0.0001 acc val 0.854 (44s)
+  [ori=4 seed=43] ep  50 perda 0.0001 acc val 0.857 (55s)
+  [ori=4 seed=43] ep  60 perda 0.0001 acc val 0.860 (65s)
+  [ori=4 seed=43] ep  70 perda 0.0000 acc val 0.862 (76s)
+  [ori=4 seed=43] ep  80 perda 0.0000 acc val 0.865 (87s)
+  [ori=4 seed=43] ep  90 perda 0.0000 acc val 0.862 (97s)
+  [ori=4 seed=43] ep 100 perda 0.0000 acc val 0.865 (108s)
+  [ori=4 seed=43] melhor epoca 58 (acc val 0.865) -> acc TESTE 0.7150 | F1 macro 0.7127
+
+ori=4 seed=44: 2039 treino / 356 val / 600 teste
+  [ori=4 seed=44] modelo sf_lenet: 296774 parametros
+  [ori=4 seed=44] ep   1 perda 1.4976 acc val 0.567 (2s)
+  [ori=4 seed=44] ep  10 perda 0.0614 acc val 0.857 (11s)
+  [ori=4 seed=44] ep  20 perda 0.0470 acc val 0.820 (22s)
+  [ori=4 seed=44] ep  30 perda 0.0001 acc val 0.865 (33s)
+  [ori=4 seed=44] ep  40 perda 0.0000 acc val 0.868 (44s)
+  [ori=4 seed=44] ep  50 perda 0.0000 acc val 0.868 (55s)
+  [ori=4 seed=44] ep  60 perda 0.0000 acc val 0.868 (66s)
+  [ori=4 seed=44] ep  70 perda 0.0000 acc val 0.862 (77s)
+  [ori=4 seed=44] ep  80 perda 0.0000 acc val 0.862 (88s)
+  [ori=4 seed=44] ep  90 perda 0.0000 acc val 0.862 (99s)
+  [ori=4 seed=44] ep 100 perda 0.0000 acc val 0.860 (109s)
+  [ori=4 seed=44] melhor epoca 12 (acc val 0.871) -> acc TESTE 0.7183 | F1 macro 0.7143
+
+ori=5 seed=42: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=42] modelo sf_lenet: 296774 parametros
+  [ori=5 seed=42] ep   1 perda 1.4113 acc val 0.622 (1s)
+  [ori=5 seed=42] ep  10 perda 0.0671 acc val 0.857 (12s)
+  [ori=5 seed=42] ep  20 perda 0.0004 acc val 0.849 (24s)
+  [ori=5 seed=42] ep  30 perda 0.0002 acc val 0.849 (34s)
+  [ori=5 seed=42] ep  40 perda 0.0001 acc val 0.843 (45s)
+  [ori=5 seed=42] ep  50 perda 0.0001 acc val 0.843 (56s)
+  [ori=5 seed=42] ep  60 perda 0.0000 acc val 0.846 (68s)
+  [ori=5 seed=42] ep  70 perda 0.0000 acc val 0.846 (79s)
+  [ori=5 seed=42] ep  80 perda 0.0000 acc val 0.846 (89s)
+  [ori=5 seed=42] ep  90 perda 0.0000 acc val 0.846 (100s)
+  [ori=5 seed=42] ep 100 perda 0.0000 acc val 0.846 (111s)
+  [ori=5 seed=42] melhor epoca 10 (acc val 0.857) -> acc TESTE 0.5676 | F1 macro 0.5663
+
+ori=5 seed=43: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=43] modelo sf_lenet: 296774 parametros
+  [ori=5 seed=43] ep   1 perda 1.3939 acc val 0.599 (1s)
+  [ori=5 seed=43] ep  10 perda 0.0510 acc val 0.877 (10s)
+  [ori=5 seed=43] ep  20 perda 0.0003 acc val 0.871 (22s)
+  [ori=5 seed=43] ep  30 perda 0.0001 acc val 0.871 (32s)
+  [ori=5 seed=43] ep  40 perda 0.0001 acc val 0.871 (43s)
+  [ori=5 seed=43] ep  50 perda 0.0000 acc val 0.871 (54s)
+  [ori=5 seed=43] ep  60 perda 0.0000 acc val 0.871 (65s)
+  [ori=5 seed=43] ep  70 perda 0.0000 acc val 0.871 (76s)
+  [ori=5 seed=43] ep  80 perda 0.0000 acc val 0.871 (87s)
+  [ori=5 seed=43] ep  90 perda 0.0000 acc val 0.871 (98s)
+  [ori=5 seed=43] ep 100 perda 0.0000 acc val 0.871 (110s)
+  [ori=5 seed=43] melhor epoca 11 (acc val 0.880) -> acc TESTE 0.5509 | F1 macro 0.5452
+
+ori=5 seed=44: 2039 treino / 357 val / 599 teste
+  [ori=5 seed=44] modelo sf_lenet: 296774 parametros
+  [ori=5 seed=44] ep   1 perda 1.4782 acc val 0.644 (1s)
+  [ori=5 seed=44] ep  10 perda 0.0325 acc val 0.829 (11s)
+  [ori=5 seed=44] ep  20 perda 0.0003 acc val 0.854 (21s)
+  [ori=5 seed=44] ep  30 perda 0.0001 acc val 0.854 (33s)
+  [ori=5 seed=44] ep  40 perda 0.0001 acc val 0.854 (43s)
+  [ori=5 seed=44] ep  50 perda 0.0001 acc val 0.854 (54s)
+  [ori=5 seed=44] ep  60 perda 0.0000 acc val 0.857 (67s)
+  [ori=5 seed=44] ep  70 perda 0.0000 acc val 0.857 (78s)
+  [ori=5 seed=44] ep  80 perda 0.0000 acc val 0.860 (89s)
+  [ori=5 seed=44] ep  90 perda 0.0000 acc val 0.860 (100s)
+  [ori=5 seed=44] ep 100 perda 0.0000 acc val 0.860 (111s)
+  [ori=5 seed=44] melhor epoca 67 (acc val 0.860) -> acc TESTE 0.5910 | F1 macro 0.5888
+
+================ RESUMO ================
+  fold 1         : acc 0.5491 +- 0.0116 (3 seed(s))
+  fold 2         : acc 0.7856 +- 0.0186 (3 seed(s))
+  fold 3         : acc 0.7447 +- 0.0182 (3 seed(s))
+  fold 4         : acc 0.7211 +- 0.0064 (3 seed(s))
+  fold 5         : acc 0.5698 +- 0.0164 (3 seed(s))
+  GERAL: acc 0.6741 +- 0.0972 | F1 macro 0.6728 +- 0.0978 (15 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[ 952   32  152  100  159   99]
+ [  27 1205    8   29  100  128]
+ [ 167   40 1038  117   77   58]
+ [ 103   72  107  987   80  151]
+ [ 148  139   91   55  918  146]
+ [  68  179   46  136  114  957]]
+Figura: resultados/figuras/cm_ori_sf_lenet_widar_padr.png
+CSV: resultados/metricas/resultados.csv
