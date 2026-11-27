@@ -1,0 +1,61 @@
+Cache dados/csi_cache/csi_T100.npz: 2993 execucoes, versao 'inteiro', forma (2993, 300, 100)
+ATENCAO: 2 execucoes do BVP nao estao no cache; o split de teste NAO sera identico ao do BVP.
+Cenario in | versao inteiro | modelo csi_cnn1d_wd0.001_aug | seeds [42, 43, 44] | 1 fold(s) | 100 epocas | lote 32
+
+in=aleatorio seed=42: 2040 treino / 358 val / 595 teste
+  [in=aleatorio seed=42] CNN 1D no CSI: 324998 parametros
+  [in=aleatorio seed=42] ep   1 perda 1.7857 acc val 0.218 (6s)
+  [in=aleatorio seed=42] ep  10 perda 0.6434 acc val 0.520 (60s)
+  [in=aleatorio seed=42] ep  20 perda 0.2915 acc val 0.528 (121s)
+  [in=aleatorio seed=42] ep  30 perda 0.1955 acc val 0.575 (183s)
+  [in=aleatorio seed=42] ep  40 perda 0.1248 acc val 0.595 (246s)
+  [in=aleatorio seed=42] ep  50 perda 0.1342 acc val 0.573 (307s)
+  [in=aleatorio seed=42] ep  60 perda 0.1351 acc val 0.601 (366s)
+  [in=aleatorio seed=42] ep  70 perda 0.1036 acc val 0.589 (426s)
+  [in=aleatorio seed=42] ep  80 perda 0.0891 acc val 0.570 (487s)
+  [in=aleatorio seed=42] ep  90 perda 0.0628 acc val 0.561 (549s)
+  [in=aleatorio seed=42] ep 100 perda 0.0767 acc val 0.606 (611s)
+  [in=aleatorio seed=42] melhor epoca 45 (acc val 0.623) -> acc TESTE 0.5983 | F1 macro 0.5910
+
+in=aleatorio seed=43: 2040 treino / 358 val / 595 teste
+  [in=aleatorio seed=43] CNN 1D no CSI: 324998 parametros
+  [in=aleatorio seed=43] ep   1 perda 1.7825 acc val 0.221 (6s)
+  [in=aleatorio seed=43] ep  10 perda 0.6378 acc val 0.511 (60s)
+  [in=aleatorio seed=43] ep  20 perda 0.2982 acc val 0.553 (120s)
+  [in=aleatorio seed=43] ep  30 perda 0.1872 acc val 0.550 (181s)
+  [in=aleatorio seed=43] ep  40 perda 0.1286 acc val 0.553 (241s)
+  [in=aleatorio seed=43] ep  50 perda 0.1047 acc val 0.575 (302s)
+  [in=aleatorio seed=43] ep  60 perda 0.1438 acc val 0.564 (361s)
+  [in=aleatorio seed=43] ep  70 perda 0.1108 acc val 0.587 (422s)
+  [in=aleatorio seed=43] ep  80 perda 0.1170 acc val 0.601 (482s)
+  [in=aleatorio seed=43] ep  90 perda 0.0932 acc val 0.615 (546s)
+  [in=aleatorio seed=43] ep 100 perda 0.0880 acc val 0.598 (610s)
+  [in=aleatorio seed=43] melhor epoca 67 (acc val 0.628) -> acc TESTE 0.5782 | F1 macro 0.5719
+
+in=aleatorio seed=44: 2040 treino / 358 val / 595 teste
+  [in=aleatorio seed=44] CNN 1D no CSI: 324998 parametros
+  [in=aleatorio seed=44] ep   1 perda 1.7898 acc val 0.182 (6s)
+  [in=aleatorio seed=44] ep  10 perda 0.6345 acc val 0.472 (61s)
+  [in=aleatorio seed=44] ep  20 perda 0.2797 acc val 0.542 (124s)
+  [in=aleatorio seed=44] ep  30 perda 0.1914 acc val 0.534 (186s)
+  [in=aleatorio seed=44] ep  40 perda 0.1455 acc val 0.567 (247s)
+  [in=aleatorio seed=44] ep  50 perda 0.0989 acc val 0.550 (310s)
+  [in=aleatorio seed=44] ep  60 perda 0.1311 acc val 0.587 (377s)
+  [in=aleatorio seed=44] ep  70 perda 0.0903 acc val 0.570 (441s)
+  [in=aleatorio seed=44] ep  80 perda 0.0838 acc val 0.570 (506s)
+  [in=aleatorio seed=44] ep  90 perda 0.0906 acc val 0.584 (568s)
+  [in=aleatorio seed=44] ep 100 perda 0.0626 acc val 0.581 (631s)
+  [in=aleatorio seed=44] melhor epoca 65 (acc val 0.606) -> acc TESTE 0.5899 | F1 macro 0.5807
+
+================ RESUMO ================
+  fold aleatorio : acc 0.5888 +- 0.0083 (3 seed(s))
+  GERAL: acc 0.5888 +- 0.0083 | F1 macro 0.5812 +- 0.0078 (3 rodada(s))
+Matriz de confusao somada (linhas=real, colunas=previsto):
+[[191  20  48  13  16   9]
+ [ 37 163  26  19  27  25]
+ [ 10   6 254  12   8   7]
+ [ 18  26  54 150  31  18]
+ [ 22  28  19  31 167  30]
+ [ 33  18  19  45  59 126]]
+Figura: resultados/figuras/cm_in_csi_cnn1d_wd0.001_aug_inteiro.png
+CSV: resultados/metricas/resultados.csv
