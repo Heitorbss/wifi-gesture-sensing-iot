@@ -1,0 +1,73 @@
+in    | cnn                    | pad            | False   | ep 100 |  3 rodadas | acc  82.7 +-  0.9 | F1 0.827
+in    | cnn                    | pad            | False   | ep  60 |  3 rodadas | acc  82.0 +-  1.3 | F1 0.820
+in    | cnn                    | pad            | True    | ep  60 |  3 rodadas | acc  68.0 +-  3.2 | F1 0.679
+in    | cnn                    | pad            | padr    | ep 100 |  3 rodadas | acc  85.7 +-  0.2 | F1 0.857
+in    | cnn                    | resample       | False   | ep 100 |  3 rodadas | acc  81.7 +-  1.3 | F1 0.817
+in    | cnn                    | resample       | False   | ep  60 |  3 rodadas | acc  81.9 +-  1.4 | F1 0.819
+in    | cnn                    | resample       | True    | ep  60 |  3 rodadas | acc  65.2 +-  5.7 | F1 0.649
+in    | cnn                    | widar          | padr    | ep 100 |  3 rodadas | acc  87.1 +-  0.8 | F1 0.871
+in    | cnngru                 | pad            | padr    | ep 100 |  3 rodadas | acc  86.1 +-  0.5 | F1 0.861
+in    | cnngru                 | pad            | sem     | ep 100 |  3 rodadas | acc  86.4 +-  1.2 | F1 0.864
+in    | cnngru                 | resample       | sem     | ep 100 |  3 rodadas | acc  58.5 +- 29.6 | F1 0.545
+in    | csi_cnn1d              | csi_inteiro    | zscore  | ep 100 |  3 rodadas | acc  60.9 +-  1.3 | F1 0.609
+in    | csi_cnn1d              | csi_seg        | zscore  | ep 100 |  3 rodadas | acc  66.8 +-  0.8 | F1 0.670
+in    | csi_cnn1d_wd0.001_aug  | csi_inteiro    | zscore  | ep 100 |  3 rodadas | acc  58.9 +-  0.8 | F1 0.581
+in    | csi_cnn1d_wd0.001_aug  | csi_seg        | zscore  | ep 100 |  3 rodadas | acc  64.6 +-  1.1 | F1 0.643
+in    | gru                    | pad            | False   | ep 100 |  3 rodadas | acc  70.4 +-  0.8 | F1 0.703
+in    | gru                    | resample       | sem     | ep 100 |  3 rodadas | acc  73.4 +-  1.2 | F1 0.734
+in    | sf_bilstm              | widar          | padr    | ep 200 |  3 rodadas | acc  77.1 +-  0.2 | F1 0.769
+in    | sf_cnngru              | pad            | padr    | ep 100 |  3 rodadas | acc  74.9 +-  2.6 | F1 0.748
+in    | sf_cnngru              | widar          | padr    | ep 200 |  3 rodadas | acc  77.9 +-  2.2 | F1 0.778
+in    | sf_gru                 | widar          | padr    | ep 200 |  3 rodadas | acc  78.5 +-  0.4 | F1 0.784
+in    | sf_lenet               | pad            | padr    | ep 100 |  3 rodadas | acc  83.1 +-  0.4 | F1 0.831
+in    | sf_lenet               | pad            | sem     | ep 100 |  3 rodadas | acc  78.1 +-  0.5 | F1 0.780
+in    | sf_lenet               | widar          | padr    | ep 100 |  3 rodadas | acc  84.0 +-  1.9 | F1 0.840
+in    | sf_lstm                | widar          | padr    | ep 200 |  3 rodadas | acc  78.5 +-  0.3 | F1 0.785
+in    | sf_mlp                 | widar          | padr    | ep  30 |  3 rodadas | acc  85.1 +-  0.4 | F1 0.851
+in    | sf_resnet18            | widar          | padr    | ep 100 |  3 rodadas | acc  77.3 +-  3.0 | F1 0.772
+ori   | cnn                    | pad            | False   | ep 100 | 15 rodadas | acc  74.3 +-  7.4 | F1 0.739
+        folds -> 1: 66.8  2: 81.9  3: 82.6  4: 75.1  5: 65.0
+ori   | cnn                    | pad            | padr    | ep 100 | 15 rodadas | acc  75.7 +-  6.7 | F1 0.753
+        folds -> 1: 70.5  2: 82.2  3: 84.2  4: 74.5  5: 67.2
+ori   | cnn                    | widar          | padr    | ep 100 | 15 rodadas | acc  76.3 +-  7.8 | F1 0.761
+        folds -> 1: 66.5  2: 85.3  3: 84.0  4: 77.1  5: 68.4
+ori   | cnngru                 | pad            | padr    | ep 100 | 15 rodadas | acc  73.6 +-  8.2 | F1 0.735
+        folds -> 1: 67.9  2: 80.6  3: 81.1  4: 77.6  5: 60.8
+ori   | gru                    | pad            | False   | ep 100 | 15 rodadas | acc  57.8 +-  6.3 | F1 0.573
+        folds -> 1: 50.8  2: 65.2  3: 64.7  4: 56.0  5: 52.4
+ori   | sf_lenet               | widar          | padr    | ep 100 | 15 rodadas | acc  67.4 +-  9.7 | F1 0.673
+        folds -> 1: 54.9  2: 78.6  3: 74.5  4: 72.1  5: 57.0
+ori   | sf_mlp                 | widar          | padr    | ep  30 | 15 rodadas | acc  73.1 +-  9.0 | F1 0.729
+        folds -> 1: 62.8  2: 85.2  3: 79.8  4: 74.6  5: 63.0
+pos   | cnn                    | pad            | False   | ep 100 | 15 rodadas | acc  81.4 +-  3.7 | F1 0.814
+        folds -> 1: 77.9  2: 76.7  3: 82.0  4: 83.5  5: 86.7
+pos   | cnn                    | pad            | padr    | ep 100 | 15 rodadas | acc  82.6 +-  5.0 | F1 0.826
+        folds -> 1: 77.6  2: 76.6  3: 85.1  4: 83.6  5: 90.1
+pos   | cnn                    | widar          | padr    | ep 100 | 15 rodadas | acc  85.4 +-  4.0 | F1 0.854
+        folds -> 1: 81.1  2: 81.1  3: 86.2  4: 87.0  5: 91.4
+pos   | cnngru                 | pad            | padr    | ep 100 | 15 rodadas | acc  81.9 +-  3.7 | F1 0.819
+        folds -> 1: 79.4  2: 77.4  3: 82.7  4: 82.4  5: 87.6
+pos   | gru                    | pad            | False   | ep 100 | 15 rodadas | acc  66.6 +-  3.8 | F1 0.667
+        folds -> 1: 64.9  2: 63.2  3: 64.4  4: 67.7  5: 72.8
+pos   | sf_lenet               | widar          | padr    | ep 100 | 15 rodadas | acc  81.2 +-  4.0 | F1 0.813
+        folds -> 1: 78.1  2: 77.0  3: 81.3  4: 81.6  5: 88.1
+pos   | sf_mlp                 | widar          | padr    | ep  30 | 15 rodadas | acc  82.7 +-  3.8 | F1 0.827
+        folds -> 1: 79.8  2: 77.9  3: 82.8  4: 84.2  5: 88.7
+user  | cnn                    | pad            | False   | ep 100 | 12 rodadas | acc  75.7 +-  3.3 | F1 0.755
+        folds -> user3: 80.9  user7: 73.9  user8: 73.2  user9: 74.8
+user  | cnn                    | pad            | padr    | ep 100 | 12 rodadas | acc  77.5 +-  3.6 | F1 0.773
+        folds -> user3: 83.3  user7: 76.5  user8: 73.8  user9: 76.5
+user  | cnn                    | resample       | False   | ep 100 | 12 rodadas | acc  75.4 +-  4.1 | F1 0.752
+        folds -> user3: 79.6  user7: 70.1  user8: 73.0  user9: 78.9
+user  | cnn                    | widar          | padr    | ep 100 | 12 rodadas | acc  80.4 +-  3.9 | F1 0.803
+        folds -> user3: 86.1  user7: 78.0  user8: 76.8  user9: 80.6
+user  | cnngru                 | pad            | padr    | ep 100 | 12 rodadas | acc  77.2 +-  3.7 | F1 0.772
+        folds -> user3: 82.8  user7: 76.1  user8: 75.6  user9: 74.4
+user  | csi_cnn1d              | csi_seg        | zscore  | ep 100 | 12 rodadas | acc  32.9 +-  6.3 | F1 0.316
+        folds -> user3: 40.2  user7: 23.0  user8: 34.8  user9: 33.6
+user  | gru                    | pad            | False   | ep 100 | 12 rodadas | acc  62.7 +-  4.6 | F1 0.627
+        folds -> user3: 68.5  user7: 62.1  user8: 57.8  user9: 62.5
+user  | sf_lenet               | widar          | padr    | ep 100 | 12 rodadas | acc  75.2 +-  2.6 | F1 0.751
+        folds -> user3: 79.3  user7: 73.5  user8: 73.0  user9: 75.1
+user  | sf_mlp                 | widar          | padr    | ep  30 | 12 rodadas | acc  78.1 +-  2.6 | F1 0.780
+        folds -> user3: 81.0  user7: 76.8  user8: 74.7  user9: 80.0
