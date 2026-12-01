@@ -10,6 +10,8 @@ Gera duas figuras em resultados/figuras/:
        (d) a mesma diferenca de fase DEPOIS do passa-baixas.
      Em (c) e (d) a escala de cores e ajustada aos dados (percentis 1-99),
      corrigindo a figura anterior, que parecia uniforme.
+     Cada painel de cores tem barra de cores com unidade: amplitude em u.a.
+     (unidades arbitrarias, o CSI nao e calibrado) e diferenca de fase em rad.
 
   2) csi_atividade_P<pos>-O<ori>-R<rep>.png
      Os 6 gestos x 4 usuarios (mesma posicao, orientacao e repeticao).
@@ -38,6 +40,7 @@ from scipy.signal import butter, filtfilt
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from mpl_toolkits.axes_grid1 import make_axes_locatable
 from compara_csi_bvp import caminho_csi, carregar_csi, GESTOS, FS, FIG_DIR, JANELA
 
 USUARIOS = ["user3", "user7", "user8", "user9"]
@@ -99,32 +102,48 @@ def figura_filtragem(a):
     print(f"  Hampel trocou {100 * frac:.2f}% dos pontos da amplitude")
 
     fig, ax = plt.subplots(4, 1, figsize=(12, 12))
+    # Uma coluna para a barra de cores ao lado de cada painel. No painel (a) ela fica
+    # invisivel, so para manter os 4 eixos de tempo alinhados.
+    barras = [make_axes_locatable(e).append_axes("right", size="2%", pad=0.15) for e in ax]
+    barras[0].axis("off")
+
     s = SUB_EXEMPLO
     ax[0].plot(t, amp[:, s], color="0.7", lw=0.8, label="bruta")
     ax[0].plot(t, amp_h[:, s], color="tab:blue", lw=0.8, label="Hampel")
     ax[0].plot(t, amp_f[:, s], color="tab:red", lw=1.2,
                label=f"Hampel + passa-baixas {CORTE_HZ:.0f} Hz")
     ax[0].set_title(f"(a) {chave} ({GESTOS[a.gesto]}), r{a.rx}: amplitude da "
-                    f"subportadora {s}")
-    ax[0].set_ylabel("Amplitude")
+                    f"subportadora {s} (antena 0)")
+    ax[0].set_ylabel("Amplitude (u.a.)")
     ax[0].legend(fontsize=8, loc="upper right")
     ax[0].set_xlim(0, dur)
 
-    ext = [0, dur, 0, 29]
-    ax[1].imshow(amp_f.T, aspect="auto", origin="lower", extent=ext)
-    ax[1].set_title("(b) Amplitude filtrada (antena 0)")
+    ext = [0, dur, -0.5, 29.5]                      # cada linha = uma subportadora (0 a 29)
+    im = ax[1].imshow(amp_f.T, aspect="auto", origin="lower", extent=ext, cmap="viridis")
+    fig.colorbar(im, cax=barras[1], label="Amplitude (u.a.)")
+    ax[1].set_title("(b) Amplitude filtrada (antena 0), todas as subportadoras")
+
     vmin, vmax = escala(dfa)
-    ax[2].imshow(dfa.T, aspect="auto", origin="lower", extent=ext,
-                 cmap="RdBu_r", vmin=vmin, vmax=vmax)
-    ax[2].set_title("(c) Diferenca de fase Rx0-Rx1, desembrulhada e sem a media (antes do filtro)")
+    im = ax[2].imshow(dfa.T, aspect="auto", origin="lower", extent=ext,
+                      cmap="RdBu_r", vmin=vmin, vmax=vmax)
+    fig.colorbar(im, cax=barras[2], extend="both", label="Δφ − média (rad)")
+    ax[2].set_title("(c) Diferença de fase entre as antenas 0 e 1, desembrulhada e sem a média "
+                    "(antes do filtro)")
+
     vmin, vmax = escala(dfa_f)
-    ax[3].imshow(dfa_f.T, aspect="auto", origin="lower", extent=ext,
-                 cmap="RdBu_r", vmin=vmin, vmax=vmax)
-    ax[3].set_title("(d) A mesma diferenca de fase depois de Hampel + passa-baixas")
+    im = ax[3].imshow(dfa_f.T, aspect="auto", origin="lower", extent=ext,
+                      cmap="RdBu_r", vmin=vmin, vmax=vmax)
+    fig.colorbar(im, cax=barras[3], extend="both", label="Δφ − média (rad)")
+    ax[3].set_title("(d) A mesma diferença de fase depois de Hampel + passa-baixas")
+
     for i in (1, 2, 3):
-        ax[i].set_ylabel("Subportadora")
-    ax[3].set_xlabel("Tempo (s)")
-    plt.tight_layout()
+        ax[i].set_ylabel("Índice da subportadora")
+    for e in ax:
+        e.set_xlabel("Tempo (s)")
+    fig.text(0.5, 0.003, "u.a. = unidades arbitrárias (a amplitude do CSI não é calibrada). "
+             "Em (c) e (d), a escala de cores satura em ±percentil 99 (setas nas barras).",
+             ha="center", fontsize=8, color="0.3")
+    plt.tight_layout(rect=(0, 0.015, 1, 1))
     caminho = os.path.join(FIG_DIR, f"csi_filtragem_{chave}-r{a.rx}.png")
     plt.savefig(caminho, dpi=120)
     plt.close(fig)
