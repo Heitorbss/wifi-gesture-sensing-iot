@@ -1,37 +1,19 @@
-"""Exploracao do CSI bruto para decidir a filtragem e a segmentacao (tarefa c).
+"""Filtragem e atividade do CSI (tarefa c).
 
-Gera duas figuras em resultados/figuras/:
+Filtros:
+  - Hampel (janela de 21 pacotes, 3 desvios): remove picos isolados.
+  - Passa-baixas Butterworth de ordem 4 em 80 Hz (filtfilt, sem atraso).
+    O Doppler maximo da mao e ~2v/lambda = 2*2/0,0515 ~ 78 Hz (5,825 GHz).
 
-  1) csi_filtragem_<user>-<gesto>-<pos>-<ori>-<rep>-r<rx>.png
-     Uma execucao, um receptor:
-       (a) amplitude de uma subportadora: bruta, apos Hampel, apos Hampel + passa-baixas;
-       (b) amplitude filtrada (todas as subportadoras);
-       (c) diferenca de fase Rx0-Rx1 desembrulhada, sem a media, ANTES do passa-baixas;
-       (d) a mesma diferenca de fase DEPOIS do passa-baixas.
-     Em (c) e (d) a escala de cores e ajustada aos dados (percentis 1-99),
-     corrigindo a figura anterior, que parecia uniforme.
-     Cada painel de cores tem barra de cores com unidade: amplitude em u.a.
-     (unidades arbitrarias, o CSI nao e calibrado) e diferenca de fase em rad.
+Atividade: desvio padrao em janela deslizante de 0,1 s, media dos 6
+receptores, dividida pela mediana. E a curva usada na segmentacao.
 
-  2) csi_atividade_P<pos>-O<ori>-R<rep>.png
-     Os 6 gestos x 4 usuarios (mesma posicao, orientacao e repeticao).
-     Para cada execucao, a "atividade" (desvio padrao em janela deslizante de 0,1 s)
-     da amplitude e da diferenca de fase, media dos 6 receptores, relativa a mediana.
-     Pergunta: ha trecho parado no inicio e no fim dos arquivos?
-     Tambem imprime, para cada execucao, a atividade no inicio (10%) e no fim (10%)
-     dividida pela do meio (80%). Razoes bem abaixo de 1 indicariam repouso.
+Figuras geradas em resultados/figuras/:
+  - csi_filtragem_<execucao>-r<rx>.png: amplitude antes e depois dos filtros
+    e diferenca de fase entre antenas (amplitude em u.a., fase em rad).
+  - csi_atividade_P<pos>-O<ori>-R<rep>.png: atividade dos 6 gestos x 4 usuarios.
+  """
 
-Filtros (justificativa):
-  - Hampel (janela de 21 pacotes, 3 desvios): troca picos isolados pela mediana local.
-  - Passa-baixas Butterworth de ordem 4 em 80 Hz, aplicado com filtfilt (sem atraso).
-    O Widar opera em 5,825 GHz (lambda ~ 5,15 cm) e o BVP cobre velocidades de +-2 m/s.
-    A frequencia Doppler maxima e ~ 2v/lambda = 2*2/0,0515 ~ 78 Hz, entao 80 Hz preserva
-    o movimento da mao e remove o ruido acima disso (a taxa e de 1000 pacotes/s).
-
-Uso (da raiz do projeto):
-  python codigo/explora_csi.py
-  python codigo/explora_csi.py --gesto 3 --user user7 --ori 1 --rx 2
-"""
 import os
 import argparse
 import numpy as np
@@ -59,17 +41,14 @@ def hampel(x, janela=HAMPEL_JANELA, k=HAMPEL_K):
     y = np.where(picos, med, x)
     return y, picos.mean()
 
-
 def passa_baixas(x, corte=CORTE_HZ, fs=FS):
     b, a = butter(4, corte / (fs / 2), btype="low")
     return filtfilt(b, a, x, axis=0)
-
 
 def dif_fase(csi):
     """Diferenca de fase Rx0-Rx1, desembrulhada no tempo e sem a media de cada subportadora."""
     d = np.unwrap(np.angle(csi[:, :, 0] * np.conj(csi[:, :, 1])), axis=0)
     return d - d.mean(axis=0, keepdims=True)
-
 
 def janela_std(x):
     """Desvio padrao em janela deslizante de JANELA pacotes, medio sobre as colunas."""
@@ -78,11 +57,9 @@ def janela_std(x):
     m2 = uniform_filter1d(x ** 2, JANELA, axis=0, mode="nearest")
     return np.sqrt(np.maximum(m2 - m ** 2, 0)).mean(axis=1)
 
-
 def escala(img):
     lim = np.percentile(np.abs(img), 99)
     return -lim, lim
-
 
 def figura_filtragem(a):
     chave = f"{a.user}-{a.gesto}-{a.pos}-{a.ori}-{a.rep}"
@@ -102,8 +79,7 @@ def figura_filtragem(a):
     print(f"  Hampel trocou {100 * frac:.2f}% dos pontos da amplitude")
 
     fig, ax = plt.subplots(4, 1, figsize=(12, 12))
-    # Uma coluna para a barra de cores ao lado de cada painel. No painel (a) ela fica
-    # invisivel, so para manter os 4 eixos de tempo alinhados.
+   
     barras = [make_axes_locatable(e).append_axes("right", size="2%", pad=0.15) for e in ax]
     barras[0].axis("off")
 
@@ -141,7 +117,7 @@ def figura_filtragem(a):
     for e in ax:
         e.set_xlabel("Tempo (s)")
     fig.text(0.5, 0.003, "u.a. = unidades arbitrárias (a amplitude do CSI não é calibrada). "
-             "Em (c) e (d), a escala de cores satura em ±percentil 99 (setas nas barras).",
+             
              ha="center", fontsize=8, color="0.3")
     plt.tight_layout(rect=(0, 0.015, 1, 1))
     caminho = os.path.join(FIG_DIR, f"csi_filtragem_{chave}-r{a.rx}.png")

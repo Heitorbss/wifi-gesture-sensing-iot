@@ -1,24 +1,25 @@
-"""Dataset do BVP oficial do Widar 3.0 (dia 20181211, Sala 3).
+"""Leitura e divisao do BVP oficial do Widar 3.0 (dia 20181211).
 
-Novidades em relacao a versao anterior:
-  - cache em memoria: cada .mat e lido do disco uma unica vez por execucao;
-  - separar_validacao: tira um conjunto de validacao do TREINO (estratificado);
-  - folds_por: gera os folds leave-one-out (usuario, posicao ou orientacao).
-O carregamento (pad / resample) e o split_in_domain sao identicos aos
-anteriores, para que os resultados antigos continuem comparaveis.
+Carrega cada arquivo .mat (BVP 20 x 20 x tempo), leva todos os gestos a 22
+quadros de tempo e monta as divisoes de treino, validacao e teste.
 
 Duracao (argumento modo):
-  "pad"      : completa com quadros vazios ate 22 (ou corta);
-  "resample" : estica/comprime o tempo ate 22 quadros, sem ajustar velocidades;
-  "widar"    : normalizacao temporal do Widar 3.0: leva o gesto a uma duracao de
-               referencia, multiplica as velocidades por t/t0 e reamostra para 22.
+  "pad"      : completa com quadros vazios ate 22.
+  "resample" : estica ou comprime o tempo ate 22 quadros.
+  "widar"    : normalizacao temporal do artigo do Widar 3.0 (usada nos
+               resultados finais): ajusta a duracao e as velocidades.
 
 Normalizacao (argumento norm):
-  "sem"  : nenhuma;
-  "norm" : divide a amostra pela soma total (testada na fase 1a);
-  "padr" : padronizacao global do SenseFi, (x - 0.0025) / 0.0119.
-           Como o BVP oficial tem cada quadro somando ~1 em 400 celulas,
-           a media por celula e ~1/400 = 0.0025.
+  "sem"  : nenhuma.
+  "norm" : divide pela soma da amostra.
+  "padr" : padronizacao do SenseFi, (x - 0.0025) / 0.0119 (usada nos
+           resultados finais).
+
+Divisoes:
+  split_in_domain   : 20% para teste nas mesmas condicoes (semente 42).
+  separar_validacao : 15% do treino para validacao.
+  folds_por         : teste com usuario, posicao ou orientacao nova
+                      (deixa um de fora, um de cada vez).
 """
 import os
 import glob
@@ -154,7 +155,6 @@ def _estratificado(itens, frac, rng):
 
 
 def split_in_domain(itens, frac_teste=0.2, seed=42):
-    """Igual a versao anterior: 80/20 estratificado por gesto."""
     return _estratificado(itens, frac_teste, np.random.default_rng(seed))
 
 

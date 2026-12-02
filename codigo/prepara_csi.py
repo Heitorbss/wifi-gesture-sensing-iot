@@ -1,33 +1,17 @@
-"""Prepara o CSI de todas as execucoes para o treino (tarefa d com CSI).
+"""Prepara o CSI de todas as execucoes para o treino (tarefa d).
 
-Para cada execucao que tem BVP (as mesmas 2996 usadas no treino com BVP):
-  1. le os 6 receptores (antena transmissora 0);
-  2. filtra como na tarefa (c): Hampel (21 pacotes, 3 desvios) + passa-baixas
-     Butterworth ordem 4 em 80 Hz;
-  3. monta 50 medidas por receptor:
-       - amplitude das 3 antenas receptoras (30 subportadoras agrupadas em 10,
-         media de 3 vizinhas)                                   -> 3 x 10 = 30
-       - diferenca de fase antena0-antena1 e antena0-antena2
-         (desembrulhada, sem a media, tambem agrupada em 10)     -> 2 x 10 = 20
-     total: 6 receptores x 50 = 300 medidas por instante;
-  4. segmenta o gesto com o algoritmo validado (segmenta_csi.py: atividade da
-     diferenca de fase, media dos 6 receptores, alfa = 0,9);
-  5. gera DUAS versoes, cada uma com T_FIXO = 100 instantes:
-       - "inteiro": o arquivo inteiro (comparacao justa com o BVP);
-       - "seg"    : so o trecho [inicio, fim] encontrado pelo algoritmo;
-     antes de reduzir para 100 instantes aplica uma media movel (anti-aliasing);
-  6. padroniza cada medida de cada amostra (z-score no tempo: media 0, desvio 1),
-     para tirar diferencas de escala entre receptores e gravacoes.
+Para cada execucao que tem BVP (as mesmas usadas no treino com BVP):
+  1. filtra os 6 receptores (Hampel + passa-baixas 80 Hz);
+  2. monta 50 medidas por receptor: amplitude das 3 antenas e diferenca de
+     fase entre as antenas 0-1 e 0-2, com as 30 subportadoras agrupadas em 10
+     (6 x 50 = 300 medidas);
+  3. segmenta o gesto com o algoritmo do segmenta_csi.py (alfa = 0,9);
+  4. gera duas versoes com 100 instantes: arquivo inteiro e so o gesto;
+  5. padroniza cada medida (media 0, desvio 1 no tempo).
 
-Saida: dados/csi_cache/csi_T100.npz (ou csi_T100_teste.npz com --limite)
-  chaves (M,), x_inteiro (M, 300, 100) float16, x_seg (M, 300, 100) float16,
-  ini_s, fim_s, dur_s (M,)
-
-Uso (da raiz do projeto):
-  python codigo/prepara_csi.py --limite 40     # teste rapido: mede o tempo
-  python codigo/prepara_csi.py                 # todas as execucoes
-  python codigo/prepara_csi.py --procs 4       # escolhe quantos processos usar
+Saida: dados/csi_cache/csi_T100.npz
 """
+
 import os
 import time
 import argparse

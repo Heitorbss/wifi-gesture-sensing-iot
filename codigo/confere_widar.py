@@ -1,14 +1,9 @@
-"""Confere a normalizacao temporal do Widar (modo "widar") antes de treinar.
+"""
+Confere a normalizacao temporal do Widar (modo "widar") antes de treinar.
 
 1) Distribuicao da duracao dos gestos (quadros T) no dataset: justifica t0.
-2) Para dois Push&Pull (o mais curto e o mais longo), compara pad, resample e widar:
-   - velocidade media (ponderada pela energia) antes e depois;
-     no modo widar ela deve ser multiplicada por ~ T/t0;
-   - figura com 6 quadros de cada versao:
-     resultados/figuras/confere_widar.png
-
-Uso (da raiz do projeto):
-  python codigo/confere_widar.py
+2) Para dois Push&Pull (o mais curto e o mais longo), compara pad, resample e widar.
+   
 """
 import os
 import numpy as np
@@ -28,14 +23,12 @@ VMOD = np.sqrt(VX ** 2 + VY ** 2)
 def ler(path):
     return sio.loadmat(path)["velocity_spectrum_ro"].astype(np.float32)
 
-
 def vel_media(m):
     """Velocidade media ponderada pela energia, nos quadros com energia."""
     e = m.sum(axis=(0, 1))
     ok = e > 0
     v = (m * VMOD[:, :, None]).sum(axis=(0, 1))
     return float((v[ok] / e[ok]).mean())
-
 
 def main():
     itens = indexar()

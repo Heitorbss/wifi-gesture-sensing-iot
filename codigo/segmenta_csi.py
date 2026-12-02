@@ -1,33 +1,16 @@
-"""Segmentacao automatica do gesto no CSI (tarefa c) e avaliacao contra as
-marcacoes manuais (resultados/metricas/marcacoes_manuais.csv).
+"""Segmentacao automatica do gesto no CSI (tarefa c).
 
-Algoritmo (por execucao):
-  1. curva de atividade = desvio padrao em janela deslizante de 0,1 s
-     (Hampel + passa-baixas 80 Hz), media dos 6 receptores, cada receptor
-     dividido pela propria mediana (funcao atividade_execucao de explora_csi.py);
-  2. limiar = alfa x mediana da curva;
-  3. trechos acima do limiar com duracao >= PERSIST_S sao "movimento";
-  4. inicio = comeco do primeiro trecho; fim = final do ultimo;
-     se nenhum trecho passar, usa o arquivo inteiro.
+Algoritmo:
+  1. atividade: desvio padrao em janela deslizante de 0,1 s, media dos 6
+     receptores (funcao atividade_execucao de explora_csi.py);
+  2. limiar = alfa x mediana da atividade;
+  3. trechos acima do limiar por pelo menos 0,1 s sao movimento;
+  4. inicio = primeiro trecho; fim = ultimo trecho.
 
-Avaliacao:
-  - erro de inicio e de fim (segundos) e IoU entre os intervalos;
-  - referencia trivial: arquivo inteiro (0, duracao);
-  - alfa escolhido por validacao cruzada em 2 partes (escolhe numa metade,
-    mede na outra), para nao escolher alfa olhando o proprio resultado;
-  - sinais comparados: diferenca de fase ("fase") e amplitude ("amp").
+Avaliacao contra a marcacao manual (marcacoes_manuais.csv): erro de inicio e
+de fim (s) e IoU, comparados com usar o arquivo inteiro. O alfa e escolhido
+por validacao cruzada em 2 partes. Compara diferenca de fase e amplitude.
 
-Regras de leitura do CSV:
-  - a execucao de exemplo (EXEMPLO) fica de fora;
-  - fim marcado maior que a duracao e cortado para a duracao;
-  - linhas sem a coluna obs sao aceitas.
-
-Saidas:
-  resultados/metricas/segmentacao_por_execucao.csv
-  resultados/figuras/segmentacao_<sinal>.png
-
-Uso (da raiz do projeto):
-  python codigo/segmenta_csi.py
 """
 import os
 import csv
@@ -178,7 +161,7 @@ def main():
     for sinal in ("fase", "amp"):
         c = curvas[sinal]
         print(f"\n=== Sinal: {sinal} ===")
-        print("  Varredura de alfa nas 29 marcacoes (so para visualizar; "
+        print("  Varredura de alfa nas 29 marcacoes; "
               "NAO e o resultado final):")
         for a in ALFAS:
             e_i, e_f, m_iou = avalia(itens, c, a)
@@ -204,7 +187,6 @@ def main():
     print(f"\nTabela por execucao salva: {CSV_SAIDA}")
     print("Leitura dos numeros: erro medio em segundos (menor e melhor);"
           " vies > 0 = automatico marca depois do manual; IoU de 0 a 1 (maior e melhor).")
-
 
 if __name__ == "__main__":
     main()

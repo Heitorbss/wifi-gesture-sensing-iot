@@ -1,23 +1,11 @@
-"""Copia literal de duas arquiteturas do SenseFi para o Widar.
+"""Modelos do SenseFi para o Widar, copiados sem alteracoes.
 
-Origem: sensefi/widar_model.py (repositorio xyanchen/WiFi-CSI-Sensing-Benchmark).
-Classes copiadas: Widar_MLP, Widar_LeNet, Block + Widar_ResNet + Widar_ResNet18,
-Widar_GRU, Widar_LSTM, Widar_BiLSTM e Widar_CNN_GRU. Ver a licenca em sensefi/LICENSE.
-
-Por que copiar em vez de importar: o widar_model.py importa torchvision e einops
-no topo do arquivo; nenhuma das classes copiadas usa essas bibliotecas (einops so e
-usada pelo ViT). Copiar evita instalar dependencias desnecessarias.
-
-Nada foi alterado no corpo das classes; o unico parametro e o numero de classes.
-Observacoes (comportamento original, mantido de proposito):
-  - Widar_CNN_GRU termina com nn.Softmax, e o treino usa CrossEntropyLoss
-    (que ja aplica softmax internamente);
-  - Widar_BiLSTM usa ht[-1], que e apenas o estado final do sentido reverso.
-Nao copiados: Widar_RNN (pior resultado do artigo), ResNet50/101 (piores que a
-ResNet18 no artigo e muito mais pesadas) e ViT (exige einops).
+Origem: sensefi/widar_model.py (github.com/xyanchen/WiFi-CSI-Sensing-Benchmark),
+licenca em sensefi/LICENSE. Modelos: MLP, LeNet, ResNet18, GRU, LSTM, BiLSTM
+e CNN+GRU. 
 """
-import torch.nn as nn
 
+import torch.nn as nn
 
 class Widar_MLP(nn.Module):
     def __init__(self, num_classes):

@@ -1,21 +1,13 @@
-"""Visualiza o CSI bruto e o BVP das MESMAS execucoes (ponto de partida da tarefa c).
+"""
+Visualiza o CSI bruto e o BVP das MESMAS execucoes (ponto de partida da tarefa c).
 
 Gera duas figuras em resultados/figuras/:
+
   1) csi_6_gestos_<user>-P<pos>-O<ori>-R<rep>-r<rx>.png
-     Um exemplo de cada gesto (mesmo usuario, posicao, orientacao, repeticao),
-     com amplitude e diferenca de fase de UM receptor ao longo do tempo.
-     Pergunta: ha trecho parado antes e depois do gesto?
+
   2) csi_vs_bvp_<user>-<gesto>-<pos>-<ori>-<rep>.png
-     Uma execucao: "atividade" do CSI nos 6 receptores x energia do BVP
-     por quadro, no mesmo eixo de tempo, e alguns quadros do BVP.
-     Pergunta: o movimento no CSI coincide com a energia no BVP?
-
-Uso (da raiz do projeto):
-  python codigo/compara_csi_bvp.py
-  python codigo/compara_csi_bvp.py --user user7 --gesto 3 --pos 2 --ori 3 --rep 1 --rx 2
-
-O tempo do CSI e aproximado por (indice do pacote) / 1000 Hz.
 """
+
 import os
 import glob
 import argparse

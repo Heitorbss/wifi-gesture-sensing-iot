@@ -1,42 +1,18 @@
-"""Treino de uma CNN 1D no CSI (tarefa d com CSI) e comparacao com o BVP.
-
-Entrada: o cache gerado por prepara_csi.py (dados/csi_cache/csi_T100.npz).
-Cada amostra: 300 medidas (6 receptores x 50) ao longo de 100 instantes.
-
-Versoes (argumento versao):
-  inteiro : arquivo inteiro (comparacao justa com o BVP, que tambem usa o arquivo inteiro)
-  seg     : so o trecho do gesto achado pela segmentacao automatica (tarefa c)
-
-Modelo (CNN 1D no tempo): as 300 medidas entram como canais e os filtros
-deslizam ao longo do tempo, procurando padroes curtos de variacao.
-  Conv1d(300->128, 5) + BatchNorm + ReLU + MaxPool(2)   100 -> 50 instantes
-  Conv1d(128->128, 5) + BatchNorm + ReLU + MaxPool(2)    50 -> 25
-  Conv1d(128->128, 3) + BatchNorm + ReLU
-  media global no tempo -> Dropout(0,5) -> Linear(128->6)
-BatchNorm reescala as saidas de cada camada durante o treino; ajuda a treinar
-de forma estavel com 300 canais de entrada.
-
-Protocolo IGUAL ao do BVP (treino.py): mesmo split de teste (seed 42), mesma
-validacao (15% do treino, estratificada), melhor epoca pela validacao, teste
-avaliado uma vez, Adam lr 1e-3, lote 32, 100 epocas, seeds 42 43 44.
-Se nenhuma execucao faltar no cache, os conjuntos de teste sao identicos aos do BVP.
-
-Tecnicas contra sobreajuste (desligadas por padrao, para manter a linha de base):
-  --wd X  : weight decay (AdamW): penaliza pesos grandes, o modelo fica mais "simples";
-  --aug   : aumento de dados a cada lote de treino (nunca na validacao/teste):
-            - recorte no tempo: pega 80-100% da amostra em posicao aleatoria e
-              estica de volta para 100 instantes (gesto um pouco mais rapido/lento);
-            - ruido gaussiano pequeno (desvio 0,1; os dados tem desvio 1);
-            - com probabilidade 0,5, zera um receptor inteiro (50 medidas), para o
-              modelo nao depender de um receptor so.
-
-Uso (da raiz do projeto):
-  python codigo/treino_csi.py in inteiro --seeds 42 43 44
-  python codigo/treino_csi.py in inteiro --seeds 42 43 44 --wd 1e-3 --aug
-  python codigo/treino_csi.py in seg --seeds 42 43 44
-  python codigo/treino_csi.py user inteiro --seeds 42
-  python codigo/treino_csi.py user seg --fold user8 --epocas 5   # teste rapido
 """
+Treino de uma CNN 1D no CSI (tarefa d) para comparar com o BVP.
+
+Entrada: dados/csi_cache/csi_T100.npz (gerado por prepara_csi.py), com
+300 medidas x 100 instantes por amostra.
+Versoes: "inteiro" (arquivo inteiro) ou "seg" (so o trecho do gesto).
+
+Modelo: 3 camadas Conv1d (128 filtros) que deslizam no tempo, media global
+no tempo, Dropout 0,5 e camada final com 6 classes.
+
+Protocolo igual ao do BVP (treino.py): mesmo teste (semente 42), validacao
+de 15% do treino, melhor epoca pela validacao, Adam lr 1e-3, lote 32,
+100 epocas, sementes 42, 43 e 44.
+"""
+
 import time
 import copy
 import argparse

@@ -1,25 +1,11 @@
-"""Prepara a marcacao MANUAL do inicio e do fim do gesto (referencia da tarefa c).
+"""Figuras e planilha para a marcacao manual do inicio e do fim do gesto.
 
-Sorteia 30 execucoes (5 por gesto, usuarios/posicoes/orientacoes variados, semente
-fixa) e gera, para cada uma, uma figura em resultados/figuras/marcacao/ com:
-  (1) atividade da diferenca de fase e da amplitude (media dos 6 receptores);
-  (2) diferenca de fase filtrada do receptor mais "movimentado";
-  (3) amplitude filtrada (sem a media) do mesmo receptor.
-Linhas de grade a cada 0,05 s para facilitar a leitura do tempo.
+Sorteia 30 execucoes (5 por gesto, semente fixa) e gera uma figura para cada
+uma em resultados/figuras/marcacao/: atividade, diferenca de fase (rad) e
+amplitude (u.a.) de um receptor. A marcacao manual e a referencia usada para
+avaliar a segmentacao automatica (tarefa c).
 
-Tambem cria a planilha resultados/metricas/marcacoes_manuais.csv, com as colunas
-ini_s e fim_s vazias, para voce preencher olhando as figuras.
-Se a planilha ja existir, ela NAO e sobrescrita (protege as suas marcacoes).
-
-IMPORTANTE: faca as marcacoes ANTES de rodar o algoritmo de segmentacao, para que
-a referencia nao seja influenciada pelo resultado do algoritmo.
-
-As figuras tem barras de cores com unidade: diferenca de fase em rad e
-amplitude em u.a. (unidades arbitrarias), ambas sem a media.
-
-Uso (da raiz do projeto):
-  python codigo/gera_marcacao.py                      # 30 figuras + planilha
-  python codigo/gera_marcacao.py --guia user3-1-1-3-4 # so a figura-guia anotada
+Cria resultados/metricas/marcacoes_manuais.csv para preencher ini_s e fim_s.
 """
 import os
 import csv
@@ -83,11 +69,10 @@ def processar(u, g, p, o, r):
 
 
 def figura(chave, g, t, at_a, at_f, rx, amp, fas, guia=None, caminho=None):
-    """Figura de marcacao. Se guia for um dict {ini, fim, pausa=(a, b)}, desenha
-    tambem as anotacoes didaticas (inicio, fim, repouso, pausa) usadas no slide."""
+   
     dur = t[-1]
     fig, ax = plt.subplots(3, 1, figsize=(13, 9.5), sharex=True)
-    # Coluna para a barra de cores; invisivel no painel de cima (so para alinhar o tempo)
+   
     barras = [make_axes_locatable(e).append_axes("right", size="1.8%", pad=0.12) for e in ax]
     barras[0].axis("off")
 
@@ -138,7 +123,7 @@ def figura(chave, g, t, at_a, at_f, rx, amp, fas, guia=None, caminho=None):
 
 
 def anotar(ax, guia, dur):
-    """Anotacoes didaticas: repouso (cinza), inicio/fim (linhas), pausa (caixa)."""
+    """Anotacoes: repouso (cinza), inicio/fim (linhas), pausa (caixa)."""
     ini, fim = guia["ini"], guia["fim"]
     for e in ax:
         e.axvline(ini, color="green", lw=2)
@@ -154,7 +139,7 @@ def anotar(ax, guia, dur):
                bbox=dict(boxstyle="round", fc="red", ec="red"))
     ax[0].text(0.01, 0.6, "① APOIO: só confirma\n(curvas acima de 1 = movimento)",
                transform=ax[0].transAxes, fontsize=7, bbox=caixa)
-    ax[1].text(0.01, 0.6, "② PRINCIPAL: olhe aqui primeiro\n(listras fortes = mão se mexendo)",
+    ax[1].text(0.01, 0.6, "② PRINCIPAL: primeiro\n(listras fortes = mão se mexendo)",
                transform=ax[1].transAxes, fontsize=7, bbox=caixa)
     ax[2].text(0.01, 0.6, "③ CONFIRMAÇÃO: faixas de cor\nforte = mão se mexendo",
                transform=ax[2].transAxes, fontsize=7, bbox=caixa)
@@ -174,7 +159,7 @@ def anotar(ax, guia, dur):
 
 
 def gerar_guia(chave, ini, fim, pausa):
-    """Figura-guia anotada de uma execucao (a mesma usada nos slides e no relatorio)."""
+    """Figura-guia anotada de uma execucao (a mesma usada no relatorio)."""
     u, g, p, o, r = chave.split("-")
     g, p, o, r = int(g), int(p), int(o), int(r)
     t, at_a, at_f, rx, amp, fas = processar(u, g, p, o, r)

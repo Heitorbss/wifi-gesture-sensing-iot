@@ -1,30 +1,17 @@
-"""Treino CNN/GRU no BVP oficial (Widar 3.0, 20181211).
-
-Uso (da raiz do projeto):
-  python codigo/treino.py <in|user|pos|ori> <modelo> [pad|resample|widar] [sem|norm|padr]
-                       [--seeds 42 43 44] [--fold user8] [--epocas N]
+"""
+Treino de redes no BVP oficial do Widar 3.0 (dia 20181211).
 
 Modelos:
-  cnn       : CNN propria (quadros como canais)
-  gru       : GRU propria (22 passos de 400 valores)
-  cnngru    : CNN+GRU propria (CNN em cada quadro, GRU na sequencia)
-  Modelos originais do SenseFi (codigo/modelos_sensefi.py, sem alteracoes):
-  sf_mlp, sf_lenet, sf_resnet18, sf_gru, sf_lstm, sf_bilstm, sf_cnngru
-  Receita de treino: os modelos sf_* usam o lote e as epocas do SenseFi para o
-  Widar (util.py/run.py): lote 64; epocas 30 (MLP), 100 (LeNet, ResNet18) e
-  200 (GRU, LSTM, BiLSTM, CNN+GRU). Os nossos usam lote 32 e 100 epocas.
-  --epocas, se informado, substitui o numero de epocas de qualquer modelo.
-Normalizacao: sem | norm (soma da amostra = 1) | padr (padronizacao do SenseFi)
+  proprios: cnn (usada nos resultados finais), gru, cnngru;
+  SenseFi (modelos_sensefi.py, com a receita de treino deles):
+  sf_mlp, sf_lenet, sf_resnet18, sf_gru, sf_lstm, sf_bilstm, sf_cnngru.
 
-Mudancas em relacao a versao anterior:
-  - validacao separada: a melhor epoca e escolhida pela VALIDACAO e o
-    teste e avaliado UMA vez, no fim;
-  - cenarios user/pos/ori rodam leave-one-out em todos os valores (como no
-    Widar 3.0); --fold roda so um valor (ex.: --fold user8, --fold 5);
-  - varias seeds (--seeds), F1 macro, CSV em resultados/metricas/resultados.csv
-    e matriz de confusao somada em resultados/figuras/.
-O split de TESTE in-domain usa sempre a seed 42 (o mesmo da versao anterior);
-a seed de cada rodada muda a inicializacao, o embaralhamento e a validacao.
+Cenarios: in (mesmas condicoes, teste com semente 42) ou user/pos/ori
+(usuario, posicao ou orientacao nova, deixando um de fora de cada vez).
+A melhor epoca e escolhida pela validacao e o teste e avaliado uma vez.
+
+Saidas: resultados/metricas/resultados.csv (acuracia e F1) e matrizes de
+confusao em resultados/figuras/.
 """
 import os
 import csv
