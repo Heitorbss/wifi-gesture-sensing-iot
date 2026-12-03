@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fase 5b: leave-one-out completo dos melhores modelos do SenseFi (MLP e LeNet),
-# com a receita de treino deles e o pre-processamento final (Widar + padronizacao).
+# Receita de Treino SensiFi e o pre-processamento final (Widar + padronizacao).
 # Comparacao: nossa CNN (fases 4 e 4b).
 set -e
 set -o pipefail

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fase 5a: triagem dos modelos pre-implementados do SenseFi, sem alteracoes,
-# com a receita de treino deles (lote 64; epocas por modelo).
+# Receita de treino (SensiFI) (lote 64; epocas por modelo).
 # Pre-processamento igual ao modelo final: Widar + padronizacao. Mesmas condicoes, 3 sementes.
 set -e
 set -o pipefail

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fase 2: pad, sem norm, 100 epocas, 3 seeds.
-# Parte 0: regenera no CSV as linhas da fase 1b (log ja recuperado; saida descartada)
+# Parte 0: regenera no CSV as linhas da fase 1b 
 # Parte 1: CNN leave-one-out por posicao e orientacao
 # Parte 2: GRU em todos os cenarios
 set -e
